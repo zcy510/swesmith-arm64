@@ -31,6 +31,12 @@ if [ -s "$SPEC/conda_extras.txt" ]; then
   done < "$SPEC/conda_extras.txt"
 fi
 
+# Builds from source (sdists, `pip install -e .`) get a fresh setuptools in an
+# isolated env. Newer setuptools dropped pkg_resources, which many old setup.py files
+# import, so pin build-time setuptools/wheel to what the x86 env had.
+grep -iE '^(setuptools|wheel)==' "$SPEC/requirements.txt" > /tmp/build_constraints.txt
+export PIP_BUILD_CONSTRAINT=/tmp/build_constraints.txt
+
 # Python packages: exact pins from the x86 env, all at once (--no-deps: the list is
 # already the full closure). If that fails, one by one, falling back to unpinned.
 if ! pip install --no-deps -r "$SPEC/requirements.txt"; then
@@ -38,8 +44,9 @@ if ! pip install --no-deps -r "$SPEC/requirements.txt"; then
   while read -r line; do
     [ -z "$line" ] && continue
     pip install --no-deps "$line" && continue
+    env -u PIP_BUILD_CONSTRAINT pip install --no-deps "$line" && { note "BUILT_WITHOUT_SETUPTOOLS_PIN $line"; continue; }
     name=${line%%==*}
-    if pip install --no-deps "$name"; then note "PIN_FAILED_UNPINNED $line -> $(pip show "$name" 2>/dev/null | awk '/^Version/{print $2}')"
+    if env -u PIP_BUILD_CONSTRAINT pip install --no-deps "$name"; then note "PIN_FAILED_UNPINNED $line -> $(pip show "$name" 2>/dev/null | awk '/^Version/{print $2}')"
     else note "PIP_SKIPPED $line"; fi
   done < "$SPEC/requirements.txt"
 fi
