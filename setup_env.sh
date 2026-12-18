@@ -31,10 +31,12 @@ if [ -s "$SPEC/conda_extras.txt" ]; then
   done < "$SPEC/conda_extras.txt"
 fi
 
-# Builds from source (sdists, `pip install -e .`) get a fresh setuptools in an
-# isolated env. Newer setuptools dropped pkg_resources, which many old setup.py files
-# import, so pin build-time setuptools/wheel to what the x86 env had.
+# Builds from source (sdists, `pip install -e .`) get fresh build backends in an
+# isolated env, newer than when the x86 image was built. Pin them back:
+# setuptools/wheel to the x86 env's versions (newer setuptools has no pkg_resources),
+# flit_core<4 (4.x rejects the old [tool.flit.metadata] table).
 grep -iE '^(setuptools|wheel)==' "$SPEC/requirements.txt" > /tmp/build_constraints.txt
+echo 'flit_core<4' >> /tmp/build_constraints.txt
 export PIP_BUILD_CONSTRAINT=/tmp/build_constraints.txt
 
 # Python packages: exact pins from the x86 env, all at once (--no-deps: the list is
