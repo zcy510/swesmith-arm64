@@ -1,0 +1,13 @@
+# Repos the GitHub Actions workflow builds when this file changes on the branch.
+# One SWE-smith repo name per line (see profiles.json), or the single word ALL.
+# Starts as the 10-repo pilot.
+pallets__click.fde47b4b
+pallets__jinja.ada0a9a6
+arrow-py__arrow.1d70d009
+andialbrecht__sqlparse.e57923b3
+python__mypy.e93f06ce
+dask__dask.5f61e423
+getmoto__moto.694ce1f4
+scrapy__scrapy.35212ec5
+facebookresearch__hydra.0f03eb60
+pandas-dev__pandas.95280573

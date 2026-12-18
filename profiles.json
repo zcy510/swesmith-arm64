@@ -1,0 +1,1756 @@
+[
+ {
+  "repo_name": "adrienverge__yamllint.8513d9b9",
+  "owner": "adrienverge",
+  "repo": "yamllint",
+  "commit": "8513d9b97da3b32453b3fccb221f4ab134a028d7",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.adrienverge_1776_yamllint.8513d9b9",
+  "mirror_url": "https://github.com/swesmith/adrienverge__yamllint.8513d9b9",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "agronholm__exceptiongroup.0b4f4937",
+  "owner": "agronholm",
+  "repo": "exceptiongroup",
+  "commit": "0b4f49378b585a338ae10abd72ec2006c5057d7b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.agronholm_1776_exceptiongroup.0b4f4937",
+  "mirror_url": "https://github.com/swesmith/agronholm__exceptiongroup.0b4f4937",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "agronholm__typeguard.b6a7e438",
+  "owner": "agronholm",
+  "repo": "typeguard",
+  "commit": "b6a7e4387c30a9f7d635712157c889eb073c1ea3",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[test,doc]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.agronholm_1776_typeguard.b6a7e438",
+  "mirror_url": "https://github.com/swesmith/agronholm__typeguard.b6a7e438",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "aio-libs__async-timeout.d0baa9f1",
+  "owner": "aio-libs",
+  "repo": "async-timeout",
+  "commit": "d0baa9f162b866e91881ae6cfa4d68839de96fb5",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.aio-libs_1776_async-timeout.d0baa9f1",
+  "mirror_url": "https://github.com/swesmith/aio-libs__async-timeout.d0baa9f1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "alanjds__drf-nested-routers.6144169d",
+  "owner": "alanjds",
+  "repo": "drf-nested-routers",
+  "commit": "6144169d5c33a1c5134b2fedac1d6cfa312c174e",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -r requirements.txt",
+   "pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.alanjds_1776_drf-nested-routers.6144169d",
+  "mirror_url": "https://github.com/swesmith/alanjds__drf-nested-routers.6144169d",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "alecthomas__voluptuous.a7a55f83",
+  "owner": "alecthomas",
+  "repo": "voluptuous",
+  "commit": "a7a55f83b9fa7ba68b0669b3d78a61de703e0a16",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.alecthomas_1776_voluptuous.a7a55f83",
+  "mirror_url": "https://github.com/swesmith/alecthomas__voluptuous.a7a55f83",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "amueller__word_cloud.ec24191c",
+  "owner": "amueller",
+  "repo": "word_cloud",
+  "commit": "ec24191c64570d287032c5a4179c38237cd94043",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.amueller_1776_word_cloud.ec24191c",
+  "mirror_url": "https://github.com/swesmith/amueller__word_cloud.ec24191c",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "andialbrecht__sqlparse.e57923b3",
+  "owner": "andialbrecht",
+  "repo": "sqlparse",
+  "commit": "e57923b3aa823c524c807953cecc48cf6eec2cb2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.andialbrecht_1776_sqlparse.e57923b3",
+  "mirror_url": "https://github.com/swesmith/andialbrecht__sqlparse.e57923b3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "arrow-py__arrow.1d70d009",
+  "owner": "arrow-py",
+  "repo": "arrow",
+  "commit": "1d70d0091980ea489a64fa95a48e99b45f29f0e7",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.arrow-py_1776_arrow.1d70d009",
+  "mirror_url": "https://github.com/swesmith/arrow-py__arrow.1d70d009",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "benoitc__gunicorn.bacbf8aa",
+  "owner": "benoitc",
+  "repo": "gunicorn",
+  "commit": "bacbf8aa5152b94e44aa5d2a94aeaf0318a85248",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.benoitc_1776_gunicorn.bacbf8aa",
+  "mirror_url": "https://github.com/swesmith/benoitc__gunicorn.bacbf8aa",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "borntyping__python-colorlog.dfa10f59",
+  "owner": "borntyping",
+  "repo": "python-colorlog",
+  "commit": "dfa10f59186d3d716aec4165ee79e58f2265c0eb",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.borntyping_1776_python-colorlog.dfa10f59",
+  "mirror_url": "https://github.com/swesmith/borntyping__python-colorlog.dfa10f59",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "bottlepy__bottle.a8dfef30",
+  "owner": "bottlepy",
+  "repo": "bottle",
+  "commit": "a8dfef301dec35f13e7578306002c40796651629",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.bottlepy_1776_bottle.a8dfef30",
+  "mirror_url": "https://github.com/swesmith/bottlepy__bottle.a8dfef30",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "buriy__python-readability.40256f40",
+  "owner": "buriy",
+  "repo": "python-readability",
+  "commit": "40256f40389c1f97be5e83d7838547581653c6aa",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.buriy_1776_python-readability.40256f40",
+  "mirror_url": "https://github.com/swesmith/buriy__python-readability.40256f40",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "burnash__gspread.a8be3b96",
+  "owner": "burnash",
+  "repo": "gspread",
+  "commit": "a8be3b96f9276779ab680d84a0982282fb184000",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.burnash_1776_gspread.a8be3b96",
+  "mirror_url": "https://github.com/swesmith/burnash__gspread.a8be3b96",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "cantools__cantools.0c6a7871",
+  "owner": "cantools",
+  "repo": "cantools",
+  "commit": "0c6a78711409e4307de34582f795ddb426d58dd8",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[dev,plot]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cantools_1776_cantools.0c6a7871",
+  "mirror_url": "https://github.com/swesmith/cantools__cantools.0c6a7871",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "chardet__chardet.9630f238",
+  "owner": "chardet",
+  "repo": "chardet",
+  "commit": "9630f2382faa50b81be2f96fd3dfab5f6739a0ef",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.chardet_1776_chardet.9630f238",
+  "mirror_url": "https://github.com/swesmith/chardet__chardet.9630f238",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "cknd__stackprinter.219fcc52",
+  "owner": "cknd",
+  "repo": "stackprinter",
+  "commit": "219fcc522fa5fd6e440703358f6eb408f3ffc007",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cknd_1776_stackprinter.219fcc52",
+  "mirror_url": "https://github.com/swesmith/cknd__stackprinter.219fcc52",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "cloudpipe__cloudpickle.6220b0ce",
+  "owner": "cloudpipe",
+  "repo": "cloudpickle",
+  "commit": "6220b0ce83ffee5e47e06770a1ee38ca9e47c850",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cloudpipe_1776_cloudpickle.6220b0ce",
+  "mirror_url": "https://github.com/swesmith/cloudpipe__cloudpickle.6220b0ce",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "Cog-Creators__Red-DiscordBot.33e0eac7",
+  "owner": "Cog-Creators",
+  "repo": "Red-DiscordBot",
+  "commit": "33e0eac741955ce5b7e89d9b8f2f2712727af770",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cog-creators_1776_red-discordbot.33e0eac7",
+  "mirror_url": "https://github.com/swesmith/Cog-Creators__Red-DiscordBot.33e0eac7",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "conan-io__conan.86f29e13",
+  "owner": "conan-io",
+  "repo": "conan",
+  "commit": "86f29e137a10bb6ed140c1a8c05c3099987b13c5",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.conan-io_1776_conan.86f29e13",
+  "mirror_url": "https://github.com/swesmith/conan-io__conan.86f29e13",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "cookiecutter__cookiecutter.b4451231",
+  "owner": "cookiecutter",
+  "repo": "cookiecutter",
+  "commit": "b4451231809fb9e4fc2a1e95d433cb030e4b9e06",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cookiecutter_1776_cookiecutter.b4451231",
+  "mirror_url": "https://github.com/swesmith/cookiecutter__cookiecutter.b4451231",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "cool-RR__PySnooper.57472b46",
+  "owner": "cool-RR",
+  "repo": "PySnooper",
+  "commit": "57472b4677b6c041647950f28f2d5750c38326c6",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.cool-rr_1776_pysnooper.57472b46",
+  "mirror_url": "https://github.com/swesmith/cool-RR__PySnooper.57472b46",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "dask__dask.5f61e423",
+  "owner": "dask",
+  "repo": "dask",
+  "commit": "5f61e42324c3a6cd4da17b5d5ebe4663aa4b8783",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install graphviz",
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.dask_1776_dask.5f61e423",
+  "mirror_url": "https://github.com/swesmith/dask__dask.5f61e423",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "datamade__usaddress.a42a8f0c",
+  "owner": "datamade",
+  "repo": "usaddress",
+  "commit": "a42a8f0c14bd2e273939fd51c604f10826301e73",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[dev]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.datamade_1776_usaddress.a42a8f0c",
+  "mirror_url": "https://github.com/swesmith/datamade__usaddress.a42a8f0c",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "davidhalter__parso.338a5760",
+  "owner": "davidhalter",
+  "repo": "parso",
+  "commit": "338a57602740ad0645b2881e8c105ffdc959e90d",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python setup.py install"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.davidhalter_1776_parso.338a5760",
+  "mirror_url": "https://github.com/swesmith/davidhalter__parso.338a5760",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "dbader__schedule.82a43db1",
+  "owner": "dbader",
+  "repo": "schedule",
+  "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.dbader_1776_schedule.82a43db1",
+  "mirror_url": "https://github.com/swesmith/dbader__schedule.82a43db1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "django-money__django-money.835c1ab8",
+  "owner": "django-money",
+  "repo": "django-money",
+  "commit": "835c1ab867d11137b964b94936692bea67a038ec",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[test,exchange]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.django-money_1776_django-money.835c1ab8",
+  "mirror_url": "https://github.com/swesmith/django-money__django-money.835c1ab8",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "django__channels.a144b4b8",
+  "owner": "django",
+  "repo": "channels",
+  "commit": "a144b4b8881a93faa567a6bdf2d7f518f4c16cd2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[tests,daphne]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.django_1776_channels.a144b4b8",
+  "mirror_url": "https://github.com/swesmith/django__channels.a144b4b8",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "django__daphne.32ac73e1",
+  "owner": "django",
+  "repo": "daphne",
+  "commit": "32ac73e1a0fb87af0e3280c89fe4cc3ff1231b37",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.django_1776_daphne.32ac73e1",
+  "mirror_url": "https://github.com/swesmith/django__daphne.32ac73e1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "encode__starlette.db5063c2",
+  "owner": "encode",
+  "repo": "starlette",
+  "commit": "db5063c26030e019f7ee62aef9a1b564eca9f1d6",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.encode_1776_starlette.db5063c2",
+  "mirror_url": "https://github.com/swesmith/encode__starlette.db5063c2",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "erikrose__parsimonious.0d3f5f93",
+  "owner": "erikrose",
+  "repo": "parsimonious",
+  "commit": "0d3f5f93c98ae55707f0958366900275d1ce094f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.erikrose_1776_parsimonious.0d3f5f93",
+  "mirror_url": "https://github.com/swesmith/erikrose__parsimonious.0d3f5f93",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "facebookresearch__fvcore.a491d5b9",
+  "owner": "facebookresearch",
+  "repo": "fvcore",
+  "commit": "a491d5b9a06746f387aca2f1f9c7c7f28e20bef9",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install torch shapely",
+   "rm tests/test_focal_loss.py",
+   "pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.facebookresearch_1776_fvcore.a491d5b9",
+  "mirror_url": "https://github.com/swesmith/facebookresearch__fvcore.a491d5b9",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "facebookresearch__hydra.0f03eb60",
+  "owner": "facebookresearch",
+  "repo": "hydra",
+  "commit": "0f03eb60c2ecd1fbdb25ede9a2c4faeac81de491",
+  "python_version": "3.10",
+  "install_cmds": [
+   "apt-get update && apt-get install -y openjdk-17-jdk openjdk-17-jre",
+   "pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.facebookresearch_1776_hydra.0f03eb60",
+  "mirror_url": "https://github.com/swesmith/facebookresearch__hydra.0f03eb60",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "facelessuser__soupsieve.a8080d97",
+  "owner": "facelessuser",
+  "repo": "soupsieve",
+  "commit": "a8080d97a0355e316981cb0c5c887a861c4244e3",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.facelessuser_1776_soupsieve.a8080d97",
+  "mirror_url": "https://github.com/swesmith/facelessuser__soupsieve.a8080d97",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "gawel__pyquery.811cd048",
+  "owner": "gawel",
+  "repo": "pyquery",
+  "commit": "811cd048ffbe4e69fdc512863671131f98d691fb",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.gawel_1776_pyquery.811cd048",
+  "mirror_url": "https://github.com/swesmith/gawel__pyquery.811cd048",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "getmoto__moto.694ce1f4",
+  "owner": "getmoto",
+  "repo": "moto",
+  "commit": "694ce1f4880c784fed0553bc19b2ace6691bc109",
+  "python_version": "3.10",
+  "install_cmds": [
+   "make init"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.getmoto_1776_moto.694ce1f4",
+  "mirror_url": "https://github.com/swesmith/getmoto__moto.694ce1f4",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "getnikola__nikola.0f4c230e",
+  "owner": "getnikola",
+  "repo": "nikola",
+  "commit": "0f4c230e5159e4e937463eb8d6d2ddfcbb09def2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e '.[extras,tests]'"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.getnikola_1776_nikola.0f4c230e",
+  "mirror_url": "https://github.com/swesmith/getnikola__nikola.0f4c230e",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "google__textfsm.c31b6007",
+  "owner": "google",
+  "repo": "textfsm",
+  "commit": "c31b600743895f018e7583f93405a3738a9f4d55",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.google_1776_textfsm.c31b6007",
+  "mirror_url": "https://github.com/swesmith/google__textfsm.c31b6007",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "graphql-python__graphene.82903263",
+  "owner": "graphql-python",
+  "repo": "graphene",
+  "commit": "82903263080b3b7f22c2ad84319584d7a3b1a1f6",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.graphql-python_1776_graphene.82903263",
+  "mirror_url": "https://github.com/swesmith/graphql-python__graphene.82903263",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "gruns__furl.da386f68",
+  "owner": "gruns",
+  "repo": "furl",
+  "commit": "da386f68b8d077086c25adfd205a4c3d502c3012",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.gruns_1776_furl.da386f68",
+  "mirror_url": "https://github.com/swesmith/gruns__furl.da386f68",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "gruns__icecream.f76fef56",
+  "owner": "gruns",
+  "repo": "icecream",
+  "commit": "f76fef56b66b59fd9a89502c60a99fbe28ee36bd",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.gruns_1776_icecream.f76fef56",
+  "mirror_url": "https://github.com/swesmith/gruns__icecream.f76fef56",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "gweis__isodate.17cb25eb",
+  "owner": "gweis",
+  "repo": "isodate",
+  "commit": "17cb25eb7bc3556a68f3f7b241313e9bb8b23760",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.gweis_1776_isodate.17cb25eb",
+  "mirror_url": "https://github.com/swesmith/gweis__isodate.17cb25eb",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "HIPS__autograd.ac044f0d",
+  "owner": "HIPS",
+  "repo": "autograd",
+  "commit": "ac044f0de1185b725955595840135e9ade06aaed",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e '.[scipy,test]'"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.hips_1776_autograd.ac044f0d",
+  "mirror_url": "https://github.com/swesmith/HIPS__autograd.ac044f0d",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "hukkin__tomli.443a0c1b",
+  "owner": "hukkin",
+  "repo": "tomli",
+  "commit": "443a0c1bc5da39b7ed84306912ee1900e6b72e2f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.hukkin_1776_tomli.443a0c1b",
+  "mirror_url": "https://github.com/swesmith/hukkin__tomli.443a0c1b",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "Instagram__MonkeyType.70c3acf6",
+  "owner": "Instagram",
+  "repo": "MonkeyType",
+  "commit": "70c3acf62950be5dfb28743c7a719bfdecebcd84",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.instagram_1776_monkeytype.70c3acf6",
+  "mirror_url": "https://github.com/swesmith/Instagram__MonkeyType.70c3acf6",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "iterative__dvc.1d6ea681",
+  "owner": "iterative",
+  "repo": "dvc",
+  "commit": "1d6ea68133289ceab2637ce7095772678af792c6",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e \".[dev]\""
+  ],
+  "x86_image": "swebench/swesmith.x86_64.iterative_1776_dvc.1d6ea681",
+  "mirror_url": "https://github.com/swesmith/iterative__dvc.1d6ea681",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "jaraco__inflect.c079a96a",
+  "owner": "jaraco",
+  "repo": "inflect",
+  "commit": "c079a96a573ece60b54bd5210bb0f414beb74dcd",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.jaraco_1776_inflect.c079a96a",
+  "mirror_url": "https://github.com/swesmith/jaraco__inflect.c079a96a",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "jawah__charset_normalizer.1fdd6463",
+  "owner": "jawah",
+  "repo": "charset_normalizer",
+  "commit": "1fdd64633572040ab60e62e8b24f29cb7e17660b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.jawah_1776_charset_normalizer.1fdd6463",
+  "mirror_url": "https://github.com/swesmith/jawah__charset_normalizer.1fdd6463",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "jd__tenacity.0d40e76f",
+  "owner": "jd",
+  "repo": "tenacity",
+  "commit": "0d40e76f7d06d631fb127e1ec58c8bd776e70d49",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.jd_1776_tenacity.0d40e76f",
+  "mirror_url": "https://github.com/swesmith/jd__tenacity.0d40e76f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "john-kurkowski__tldextract.3d1bf184",
+  "owner": "john-kurkowski",
+  "repo": "tldextract",
+  "commit": "3d1bf184d4f20fbdbadd6274560ccd438939160e",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[testing]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.john-kurkowski_1776_tldextract.3d1bf184",
+  "mirror_url": "https://github.com/swesmith/john-kurkowski__tldextract.3d1bf184",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "joke2k__faker.8b401a7d",
+  "owner": "joke2k",
+  "repo": "faker",
+  "commit": "8b401a7d68f5fda1276f36a8fc502ef32050ed72",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.joke2k_1776_faker.8b401a7d",
+  "mirror_url": "https://github.com/swesmith/joke2k__faker.8b401a7d",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "jsvine__pdfplumber.02ff4313",
+  "owner": "jsvine",
+  "repo": "pdfplumber",
+  "commit": "02ff4313f846380fefccec9c73fb4c8d8a80d0ee",
+  "python_version": "3.10",
+  "install_cmds": [
+   "apt-get update && apt-get install ghostscript -y",
+   "pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.jsvine_1776_pdfplumber.02ff4313",
+  "mirror_url": "https://github.com/swesmith/jsvine__pdfplumber.02ff4313",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "kayak__pypika.1c9646f0",
+  "owner": "kayak",
+  "repo": "pypika",
+  "commit": "1c9646f0a019a167c32b649b6f5e6423c5ba2c9b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.kayak_1776_pypika.1c9646f0",
+  "mirror_url": "https://github.com/swesmith/kayak__pypika.1c9646f0",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "keleshev__schema.24a30457",
+  "owner": "keleshev",
+  "repo": "schema",
+  "commit": "24a3045773eac497c659f24b32f24a281be9f286",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.keleshev_1776_schema.24a30457",
+  "mirror_url": "https://github.com/swesmith/keleshev__schema.24a30457",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "kennethreitz__records.5941ab27",
+  "owner": "kennethreitz",
+  "repo": "records",
+  "commit": "5941ab2798cb91455b6424a9564c9cd680475fbe",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.kennethreitz_1776_records.5941ab27",
+  "mirror_url": "https://github.com/swesmith/kennethreitz__records.5941ab27",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "Knio__dominate.9082227e",
+  "owner": "Knio",
+  "repo": "dominate",
+  "commit": "9082227e93f5a370012bb934286caf7385d3e7ac",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.knio_1776_dominate.9082227e",
+  "mirror_url": "https://github.com/swesmith/Knio__dominate.9082227e",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "kurtmckee__feedparser.cad965a3",
+  "owner": "kurtmckee",
+  "repo": "feedparser",
+  "commit": "cad965a3f52c4b077221a2142fb14ef7f68cd576",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.kurtmckee_1776_feedparser.cad965a3",
+  "mirror_url": "https://github.com/swesmith/kurtmckee__feedparser.cad965a3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "lepture__mistune.bf54ef67",
+  "owner": "lepture",
+  "repo": "mistune",
+  "commit": "bf54ef67390e02a5cdee7495d4386d7770c1902b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.lepture_1776_mistune.bf54ef67",
+  "mirror_url": "https://github.com/swesmith/lepture__mistune.bf54ef67",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "life4__textdistance.c3aca916",
+  "owner": "life4",
+  "repo": "textdistance",
+  "commit": "c3aca916bd756a8cb71114688b469ec90ef5b232",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e \".[benchmark,test]\""
+  ],
+  "x86_image": "swebench/swesmith.x86_64.life4_1776_textdistance.c3aca916",
+  "mirror_url": "https://github.com/swesmith/life4__textdistance.c3aca916",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "lincolnloop__python-qrcode.456b01d4",
+  "owner": "lincolnloop",
+  "repo": "python-qrcode",
+  "commit": "456b01d41f16e0cfb0f70c687848e276b78c3e8a",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.lincolnloop_1776_python-qrcode.456b01d4",
+  "mirror_url": "https://github.com/swesmith/lincolnloop__python-qrcode.456b01d4",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "luozhouyang__python-string-similarity.115acaac",
+  "owner": "luozhouyang",
+  "repo": "python-string-similarity",
+  "commit": "115acaacf926b41a15664bd34e763d074682bda3",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.luozhouyang_1776_python-string-similarity.115acaac",
+  "mirror_url": "https://github.com/swesmith/luozhouyang__python-string-similarity.115acaac",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "madzak__python-json-logger.5f85723f",
+  "owner": "madzak",
+  "repo": "python-json-logger",
+  "commit": "5f85723f4693c7289724fdcda84cfc0b62da74d4",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.madzak_1776_python-json-logger.5f85723f",
+  "mirror_url": "https://github.com/swesmith/madzak__python-json-logger.5f85723f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mahmoud__boltons.3bfcfdd0",
+  "owner": "mahmoud",
+  "repo": "boltons",
+  "commit": "3bfcfdd04395b6cc74a5c0cdc72c8f64cc4ac01f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mahmoud_1776_boltons.3bfcfdd0",
+  "mirror_url": "https://github.com/swesmith/mahmoud__boltons.3bfcfdd0",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mahmoud__glom.fb3c4e76",
+  "owner": "mahmoud",
+  "repo": "glom",
+  "commit": "fb3c4e76f28816aebfd2538980e617742e98a7c2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mahmoud_1776_glom.fb3c4e76",
+  "mirror_url": "https://github.com/swesmith/mahmoud__glom.fb3c4e76",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "marshmallow-code__apispec.8b421526",
+  "owner": "marshmallow-code",
+  "repo": "apispec",
+  "commit": "8b421526ea1015046de42599dd93da6a3473fe44",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[dev]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.marshmallow-code_1776_apispec.8b421526",
+  "mirror_url": "https://github.com/swesmith/marshmallow-code__apispec.8b421526",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "marshmallow-code__marshmallow.9716fc62",
+  "owner": "marshmallow-code",
+  "repo": "marshmallow",
+  "commit": "9716fc629976c9d3ce30cd15d270d9ac235eb725",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.marshmallow-code_1776_marshmallow.9716fc62",
+  "mirror_url": "https://github.com/swesmith/marshmallow-code__marshmallow.9716fc62",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "marshmallow-code__webargs.dbde72fe",
+  "owner": "marshmallow-code",
+  "repo": "webargs",
+  "commit": "dbde72fe5db8a999acd1716d5ef855ab7cc1a274",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.marshmallow-code_1776_webargs.dbde72fe",
+  "mirror_url": "https://github.com/swesmith/marshmallow-code__webargs.dbde72fe",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "martinblech__xmltodict.0952f382",
+  "owner": "martinblech",
+  "repo": "xmltodict",
+  "commit": "0952f382c2340bc8b86a5503ba765a35a49cf7c4",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.martinblech_1776_xmltodict.0952f382",
+  "mirror_url": "https://github.com/swesmith/martinblech__xmltodict.0952f382",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "matthewwithanm__python-markdownify.6258f5c3",
+  "owner": "matthewwithanm",
+  "repo": "python-markdownify",
+  "commit": "6258f5c38b97ab443b4ddf03e6676ce29b392d06",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.matthewwithanm_1776_python-markdownify.6258f5c3",
+  "mirror_url": "https://github.com/swesmith/matthewwithanm__python-markdownify.6258f5c3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mewwts__addict.75284f95",
+  "owner": "mewwts",
+  "repo": "addict",
+  "commit": "75284f9593dfb929cadd900aff9e35e7c7aec54b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mewwts_1776_addict.75284f95",
+  "mirror_url": "https://github.com/swesmith/mewwts__addict.75284f95",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mido__mido.a0158ff9",
+  "owner": "mido",
+  "repo": "mido",
+  "commit": "a0158ff95a08f9a4eef628a2e7c793fd3a466640",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mido_1776_mido.a0158ff9",
+  "mirror_url": "https://github.com/swesmith/mido__mido.a0158ff9",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose -rs -c /dev/null"
+ },
+ {
+  "repo_name": "Mimino666__langdetect.a1598f1a",
+  "owner": "Mimino666",
+  "repo": "langdetect",
+  "commit": "a1598f1afcbfe9a758cfd06bd688fbc5780177b2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mimino666_1776_langdetect.a1598f1a",
+  "mirror_url": "https://github.com/swesmith/Mimino666__langdetect.a1598f1a",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "modin-project__modin.8c7799fd",
+  "owner": "modin-project",
+  "repo": "modin",
+  "commit": "8c7799fdbbc2fb0543224160dd928215852b7757",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e \".[all]\""
+  ],
+  "x86_image": "swebench/swesmith.x86_64.modin-project_1776_modin.8c7799fd",
+  "mirror_url": "https://github.com/swesmith/modin-project__modin.8c7799fd",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mozilla__bleach.73871d76",
+  "owner": "mozilla",
+  "repo": "bleach",
+  "commit": "73871d766de1e33a296eeb4f9faf2451f28bee39",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mozilla_1776_bleach.73871d76",
+  "mirror_url": "https://github.com/swesmith/mozilla__bleach.73871d76",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "mozillazg__python-pinyin.e42dede5",
+  "owner": "mozillazg",
+  "repo": "python-pinyin",
+  "commit": "e42dede51abbc40e225da9a8ec8e5bd0043eed21",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.mozillazg_1776_python-pinyin.e42dede5",
+  "mirror_url": "https://github.com/swesmith/mozillazg__python-pinyin.e42dede5",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "msiemens__tinydb.10644a0e",
+  "owner": "msiemens",
+  "repo": "tinydb",
+  "commit": "10644a0e07ad180c5b756aba272ee6b0dbd12df8",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.msiemens_1776_tinydb.10644a0e",
+  "mirror_url": "https://github.com/swesmith/msiemens__tinydb.10644a0e",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "oauthlib__oauthlib.1fd52536",
+  "owner": "oauthlib",
+  "repo": "oauthlib",
+  "commit": "1fd5253630c03e3f12719dd8c13d43111f66a8d2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.oauthlib_1776_oauthlib.1fd52536",
+  "mirror_url": "https://github.com/swesmith/oauthlib__oauthlib.1fd52536",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pallets__click.fde47b4b",
+  "owner": "pallets",
+  "repo": "click",
+  "commit": "fde47b4b4f978f179b9dff34583cb2b99021f482",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pallets_1776_click.fde47b4b",
+  "mirror_url": "https://github.com/swesmith/pallets__click.fde47b4b",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pallets__flask.bc098406",
+  "owner": "pallets",
+  "repo": "flask",
+  "commit": "bc098406af9537aacc436cb2ea777fbc9ff4c5aa",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pallets_1776_flask.bc098406",
+  "mirror_url": "https://github.com/swesmith/pallets__flask.bc098406",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pallets__jinja.ada0a9a6",
+  "owner": "pallets",
+  "repo": "jinja",
+  "commit": "ada0a9a6fc265128b46949b5144d2eaa55e6df2c",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pallets_1776_jinja.ada0a9a6",
+  "mirror_url": "https://github.com/swesmith/pallets__jinja.ada0a9a6",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pallets__markupsafe.620c06c9",
+  "owner": "pallets",
+  "repo": "markupsafe",
+  "commit": "620c06c919c1bd7bb1ce3dbee402e1c0c56e7ac3",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pallets_1776_markupsafe.620c06c9",
+  "mirror_url": "https://github.com/swesmith/pallets__markupsafe.620c06c9",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pandas-dev__pandas.95280573",
+  "owner": "pandas-dev",
+  "repo": "pandas",
+  "commit": "95280573e15be59036f98d82a8792599c10c6603",
+  "python_version": "3.10",
+  "install_cmds": [
+   "git remote add upstream https://github.com/pandas-dev/pandas.git",
+   "git fetch upstream --tags",
+   "python -m pip install -ve . --no-build-isolation -Ceditable-verbose=true",
+   "sed -i 's/__version__=\"[^\"]*\"/__version__=\"3.0.0.dev0+1992.g95280573e1\"/' build/cp310/_version_meson.py"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pandas-dev_1776_pandas.95280573",
+  "mirror_url": "https://github.com/swesmith/pandas-dev__pandas.95280573",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "paramiko__paramiko.23f92003",
+  "owner": "paramiko",
+  "repo": "paramiko",
+  "commit": "23f92003898b060df0e2b8b1d889455264e63a3e",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.paramiko_1776_paramiko.23f92003",
+  "mirror_url": "https://github.com/swesmith/paramiko__paramiko.23f92003",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest -rA --color=no --disable-warnings"
+ },
+ {
+  "repo_name": "pdfminer__pdfminer.six.1a8bd2f7",
+  "owner": "pdfminer",
+  "repo": "pdfminer.six",
+  "commit": "1a8bd2f730295b31d6165e4d95fcb5a03793c978",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pdfminer_1776_pdfminer.six.1a8bd2f7",
+  "mirror_url": "https://github.com/swesmith/pdfminer__pdfminer.six.1a8bd2f7",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pexpect__ptyprocess.1067dbda",
+  "owner": "pexpect",
+  "repo": "ptyprocess",
+  "commit": "1067dbdaf5cc3ab4786ae355aba7b9512a798734",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pexpect_1776_ptyprocess.1067dbda",
+  "mirror_url": "https://github.com/swesmith/pexpect__ptyprocess.1067dbda",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pndurette__gTTS.dbcda4f3",
+  "owner": "pndurette",
+  "repo": "gTTS",
+  "commit": "dbcda4f396074427172d4a1f798a172686ace6e0",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pndurette_1776_gtts.dbcda4f3",
+  "mirror_url": "https://github.com/swesmith/pndurette__gTTS.dbcda4f3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "prettytable__prettytable.ca90b055",
+  "owner": "prettytable",
+  "repo": "prettytable",
+  "commit": "ca90b055f20a6e8a06dcc46c2e3afe8ff1e8d0f1",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.prettytable_1776_prettytable.ca90b055",
+  "mirror_url": "https://github.com/swesmith/prettytable__prettytable.ca90b055",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "Project-MONAI__MONAI.a09c1f08",
+  "owner": "Project-MONAI",
+  "repo": "MONAI",
+  "commit": "a09c1f08461cec3d2131fde3939ef38c3c4ad5fc",
+  "python_version": "3.10",
+  "install_cmds": [
+   "sed -i '/^git+https:\\/\\/github.com\\/Project-MONAI\\//d' requirements-dev.txt",
+   "python -m pip install -U -r requirements-dev.txt",
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.project-monai_1776_monai.a09c1f08",
+  "mirror_url": "https://github.com/swesmith/Project-MONAI__MONAI.a09c1f08",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pudo__dataset.5c2dc8d3",
+  "owner": "pudo",
+  "repo": "dataset",
+  "commit": "5c2dc8d3af1e0af0290dcd7ae2cae92589f305a1",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python setup.py install"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pudo_1776_dataset.5c2dc8d3",
+  "mirror_url": "https://github.com/swesmith/pudo__dataset.5c2dc8d3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pwaller__pyfiglet.f8c5f35b",
+  "owner": "pwaller",
+  "repo": "pyfiglet",
+  "commit": "f8c5f35be70a4bbf93ac032334311b326bc61688",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pwaller_1776_pyfiglet.f8c5f35b",
+  "mirror_url": "https://github.com/swesmith/pwaller__pyfiglet.f8c5f35b",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pyasn1__pyasn1.0f07d724",
+  "owner": "pyasn1",
+  "repo": "pyasn1",
+  "commit": "0f07d7242a78ab4d129b26256d7474f7168cf536",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pyasn1_1776_pyasn1.0f07d724",
+  "mirror_url": "https://github.com/swesmith/pyasn1__pyasn1.0f07d724",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pyca__pyopenssl.04766a49",
+  "owner": "pyca",
+  "repo": "pyopenssl",
+  "commit": "04766a496eb11f69f6226a5a0dfca4db90a5cbd1",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pyca_1776_pyopenssl.04766a49",
+  "mirror_url": "https://github.com/swesmith/pyca__pyopenssl.04766a49",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "PyCQA__flake8.cf1542ce",
+  "owner": "PyCQA",
+  "repo": "flake8",
+  "commit": "cf1542cefa3e766670b2066dd75c4571d682a649",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pycqa_1776_flake8.cf1542ce",
+  "mirror_url": "https://github.com/swesmith/PyCQA__flake8.cf1542ce",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pydantic__pydantic.acb0f10f",
+  "owner": "pydantic",
+  "repo": "pydantic",
+  "commit": "acb0f10fda1c78441e052c57b4288bc91431f852",
+  "python_version": "3.10",
+  "install_cmds": [
+   "apt-get update && apt-get install -y locales pipx",
+   "pipx install uv",
+   "pipx install pre-commit",
+   "export PATH=\"$HOME/.local/bin:$PATH\"",
+   "make install"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pydantic_1776_pydantic.acb0f10f",
+  "mirror_url": "https://github.com/swesmith/pydantic__pydantic.acb0f10f",
+  "test_cmd": "/root/.local/bin/uv run pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pydata__patsy.a5d16484",
+  "owner": "pydata",
+  "repo": "patsy",
+  "commit": "a5d1648401b0ea0649b077f4b98da27db947d2d0",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[test]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pydata_1776_patsy.a5d16484",
+  "mirror_url": "https://github.com/swesmith/pydata__patsy.a5d16484",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pydicom__pydicom.7d361b3d",
+  "owner": "pydicom",
+  "repo": "pydicom",
+  "commit": "7d361b3d764dbbb1f8ad7af015e80ce96f6bf286",
+  "python_version": "3.11",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pydicom_1776_pydicom.7d361b3d",
+  "mirror_url": "https://github.com/swesmith/pydicom__pydicom.7d361b3d",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pygments__pygments.27649ebb",
+  "owner": "pygments",
+  "repo": "pygments",
+  "commit": "27649ebbf5a2519725036b48ec99ef7745f100af",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pygments_1776_pygments.27649ebb",
+  "mirror_url": "https://github.com/swesmith/pygments__pygments.27649ebb",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pylint-dev__astroid.b114f6b5",
+  "owner": "pylint-dev",
+  "repo": "astroid",
+  "commit": "b114f6b58e749b8ab47f80490dce73ea80d8015f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pylint-dev_1776_astroid.b114f6b5",
+  "mirror_url": "https://github.com/swesmith/pylint-dev__astroid.b114f6b5",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pyparsing__pyparsing.533adf47",
+  "owner": "pyparsing",
+  "repo": "pyparsing",
+  "commit": "533adf471f85b570006871e60a2e585fcda5b085",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pyparsing_1776_pyparsing.533adf47",
+  "mirror_url": "https://github.com/swesmith/pyparsing__pyparsing.533adf47",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pytest-dev__iniconfig.16793ead",
+  "owner": "pytest-dev",
+  "repo": "iniconfig",
+  "commit": "16793eaddac67de0b8d621ae4e42e05b927e8d67",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pytest-dev_1776_iniconfig.16793ead",
+  "mirror_url": "https://github.com/swesmith/pytest-dev__iniconfig.16793ead",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "python-hyper__h11.bed0dd4a",
+  "owner": "python-hyper",
+  "repo": "h11",
+  "commit": "bed0dd4ae9774b962b19833941bb9ec4dc403da9",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.python-hyper_1776_h11.bed0dd4a",
+  "mirror_url": "https://github.com/swesmith/python-hyper__h11.bed0dd4a",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "python-jsonschema__jsonschema.93e0caa5",
+  "owner": "python-jsonschema",
+  "repo": "jsonschema",
+  "commit": "93e0caa5752947ec77333da81a634afe41a022ed",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.python-jsonschema_1776_jsonschema.93e0caa5",
+  "mirror_url": "https://github.com/swesmith/python-jsonschema__jsonschema.93e0caa5",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "python-openxml__python-docx.0cf6d71f",
+  "owner": "python-openxml",
+  "repo": "python-docx",
+  "commit": "0cf6d71fb47ede07ecd5de2a8655f9f46c5f083d",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.python-openxml_1776_python-docx.0cf6d71f",
+  "mirror_url": "https://github.com/swesmith/python-openxml__python-docx.0cf6d71f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "python-trio__trio.cfbbe2c1",
+  "owner": "python-trio",
+  "repo": "trio",
+  "commit": "cfbbe2c1f96e93b19bc2577d2cab3f4fe2e81153",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.python-trio_1776_trio.cfbbe2c1",
+  "mirror_url": "https://github.com/swesmith/python-trio__trio.cfbbe2c1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "python__mypy.e93f06ce",
+  "owner": "python",
+  "repo": "mypy",
+  "commit": "e93f06ceab81d8ff1f777c7587d04c339cfd5a16",
+  "python_version": "3.10",
+  "install_cmds": [
+   "git submodule update --init mypy/typeshed || true",
+   "python -m pip install -r test-requirements.txt",
+   "python -m pip install -e .",
+   "hash -r"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.python_1776_mypy.e93f06ce",
+  "mirror_url": "https://github.com/swesmith/python__mypy.e93f06ce",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --color=no -rA -k"
+ },
+ {
+  "repo_name": "pyupio__safety.7654596b",
+  "owner": "pyupio",
+  "repo": "safety",
+  "commit": "7654596be933f8310b294dbc85a7af6066d06e4f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pyupio_1776_safety.7654596b",
+  "mirror_url": "https://github.com/swesmith/pyupio__safety.7654596b",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "pyutils__line_profiler.a646bf0f",
+  "owner": "pyutils",
+  "repo": "line_profiler",
+  "commit": "a646bf0f9ab3d15264a1be14d0d4ee6894966f6a",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.pyutils_1776_line_profiler.a646bf0f",
+  "mirror_url": "https://github.com/swesmith/pyutils__line_profiler.a646bf0f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "r1chardj0n3s__parse.30da9e4f",
+  "owner": "r1chardj0n3s",
+  "repo": "parse",
+  "commit": "30da9e4f37fdd979487c9fe2673df35b6b204c72",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.r1chardj0n3s_1776_parse.30da9e4f",
+  "mirror_url": "https://github.com/swesmith/r1chardj0n3s__parse.30da9e4f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "rsalmei__alive-progress.35853799",
+  "owner": "rsalmei",
+  "repo": "alive-progress",
+  "commit": "35853799b84ee682af121f7bc5967bd9b62e34c4",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.rsalmei_1776_alive-progress.35853799",
+  "mirror_url": "https://github.com/swesmith/rsalmei__alive-progress.35853799",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "rubik__radon.54b88e58",
+  "owner": "rubik",
+  "repo": "radon",
+  "commit": "54b88e5878b2724bf4d77f97349588b811abdff2",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.rubik_1776_radon.54b88e58",
+  "mirror_url": "https://github.com/swesmith/rubik__radon.54b88e58",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "rustedpy__result.0b855e1e",
+  "owner": "rustedpy",
+  "repo": "result",
+  "commit": "0b855e1e38a08d6f0a4b0138b10c127c01e54ab4",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.rustedpy_1776_result.0b855e1e",
+  "mirror_url": "https://github.com/swesmith/rustedpy__result.0b855e1e",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "scanny__python-pptx.278b47b1",
+  "owner": "scanny",
+  "repo": "python-pptx",
+  "commit": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.scanny_1776_python-pptx.278b47b1",
+  "mirror_url": "https://github.com/swesmith/scanny__python-pptx.278b47b1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "scrapy__scrapy.35212ec5",
+  "owner": "scrapy",
+  "repo": "scrapy",
+  "commit": "35212ec5b05a3af14c9f87a6193ab24e33d62f9f",
+  "python_version": "3.10",
+  "install_cmds": [
+   "apt-get update && apt-get install -y libxml2-dev libxslt-dev libjpeg-dev",
+   "python -m pip install -e .",
+   "rm tests/test_feedexport.py",
+   "rm tests/test_pipeline_files.py"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.scrapy_1776_scrapy.35212ec5",
+  "mirror_url": "https://github.com/swesmith/scrapy__scrapy.35212ec5",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "seatgeek__thefuzz.8a05a3ee",
+  "owner": "seatgeek",
+  "repo": "thefuzz",
+  "commit": "8a05a3ee38cbd00a2d2f4bb31db34693b37a1fdd",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.seatgeek_1776_thefuzz.8a05a3ee",
+  "mirror_url": "https://github.com/swesmith/seatgeek__thefuzz.8a05a3ee",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "seperman__deepdiff.ed252022",
+  "owner": "seperman",
+  "repo": "deepdiff",
+  "commit": "ed2520229d0369813f6e54cdf9c7e68e8073ef62",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -r requirements-dev.txt",
+   "pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.seperman_1776_deepdiff.ed252022",
+  "mirror_url": "https://github.com/swesmith/seperman__deepdiff.ed252022",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "sloria__environs.73c372df",
+  "owner": "sloria",
+  "repo": "environs",
+  "commit": "73c372df71002312615ad0349ae11274bb3edc69",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e .[dev]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.sloria_1776_environs.73c372df",
+  "mirror_url": "https://github.com/swesmith/sloria__environs.73c372df",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "spulec__freezegun.5f171db0",
+  "owner": "spulec",
+  "repo": "freezegun",
+  "commit": "5f171db0aaa02c4ade003bbc8885e0bb19efbc81",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.spulec_1776_freezegun.5f171db0",
+  "mirror_url": "https://github.com/swesmith/spulec__freezegun.5f171db0",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "sqlfluff__sqlfluff.50a1c4b6",
+  "owner": "sqlfluff",
+  "repo": "sqlfluff",
+  "commit": "50a1c4b6ff171188b6b70b39afe82a707b4919ac",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.sqlfluff_1776_sqlfluff.50a1c4b6",
+  "mirror_url": "https://github.com/swesmith/sqlfluff__sqlfluff.50a1c4b6",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "stanfordnlp__dspy.651a4c71",
+  "owner": "stanfordnlp",
+  "repo": "dspy",
+  "commit": "651a4c715ecc6c5e68b68d22172768f0b20f2eea",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.stanfordnlp_1776_dspy.651a4c71",
+  "mirror_url": "https://github.com/swesmith/stanfordnlp__dspy.651a4c71",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "stanfordnlp__string2string.c4a72f59",
+  "owner": "stanfordnlp",
+  "repo": "string2string",
+  "commit": "c4a72f59aafe8db42c4015709078064535dc4191",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -r docs/requirements.txt",
+   "pip install -e .",
+   "pip install pytest"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.stanfordnlp_1776_string2string.c4a72f59",
+  "mirror_url": "https://github.com/swesmith/stanfordnlp__string2string.c4a72f59",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "sunpy__sunpy.f8edfd5c",
+  "owner": "sunpy",
+  "repo": "sunpy",
+  "commit": "f8edfd5c4be873fbd28dec4583e7f737a045f546",
+  "python_version": "3.11",
+  "install_cmds": [
+   "pip install -e \".[dev]\""
+  ],
+  "x86_image": "swebench/swesmith.x86_64.sunpy_1776_sunpy.f8edfd5c",
+  "mirror_url": "https://github.com/swesmith/sunpy__sunpy.f8edfd5c",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "Suor__funcy.207a7810",
+  "owner": "Suor",
+  "repo": "funcy",
+  "commit": "207a7810c216c7408596d463d3f429686e83b871",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.suor_1776_funcy.207a7810",
+  "mirror_url": "https://github.com/swesmith/Suor__funcy.207a7810",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "sympy__sympy.2ab64612",
+  "owner": "sympy",
+  "repo": "sympy",
+  "commit": "2ab64612efb287f09822419f4127878a4b664f71",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.sympy_1776_sympy.2ab64612",
+  "mirror_url": "https://github.com/swesmith/sympy__sympy.2ab64612",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "termcolor__termcolor.3a42086f",
+  "owner": "termcolor",
+  "repo": "termcolor",
+  "commit": "3a42086feb35647bc5aa5f1065b0327200da6b9b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.termcolor_1776_termcolor.3a42086f",
+  "mirror_url": "https://github.com/swesmith/termcolor__termcolor.3a42086f",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "theskumar__python-dotenv.2b8635b7",
+  "owner": "theskumar",
+  "repo": "python-dotenv",
+  "commit": "2b8635b79f1aa15cade0950117d4e7d12c298766",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.theskumar_1776_python-dotenv.2b8635b7",
+  "mirror_url": "https://github.com/swesmith/theskumar__python-dotenv.2b8635b7",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "tkrajina__gpxpy.09fc46b3",
+  "owner": "tkrajina",
+  "repo": "gpxpy",
+  "commit": "09fc46b3cad16b5bf49edf8e7ae873794a959620",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.tkrajina_1776_gpxpy.09fc46b3",
+  "mirror_url": "https://github.com/swesmith/tkrajina__gpxpy.09fc46b3",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest test.py --verbose --color=no --tb=no --disable-warnings"
+ },
+ {
+  "repo_name": "tobymao__sqlglot.036601ba",
+  "owner": "tobymao",
+  "repo": "sqlglot",
+  "commit": "036601ba9cbe4d175d6a9d38bc27587eab858968",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e \".[dev]\""
+  ],
+  "x86_image": "swebench/swesmith.x86_64.tobymao_1776_sqlglot.036601ba",
+  "mirror_url": "https://github.com/swesmith/tobymao__sqlglot.036601ba",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "tornadoweb__tornado.d5ac65c1",
+  "owner": "tornadoweb",
+  "repo": "tornado",
+  "commit": "d5ac65c1f1453c2aeddd089d8e68c159645c13e1",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.tornadoweb_1776_tornado.d5ac65c1",
+  "mirror_url": "https://github.com/swesmith/tornadoweb__tornado.d5ac65c1",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; python -m tornado.test --verbose"
+ },
+ {
+  "repo_name": "tox-dev__pipdeptree.c31b6418",
+  "owner": "tox-dev",
+  "repo": "pipdeptree",
+  "commit": "c31b641817f8235df97adf178ffd8e4426585f7a",
+  "python_version": "3.10",
+  "install_cmds": [
+   "apt-get update && apt-get install graphviz -y",
+   "pip install -e .[test,graphviz]"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.tox-dev_1776_pipdeptree.c31b6418",
+  "mirror_url": "https://github.com/swesmith/tox-dev__pipdeptree.c31b6418",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "tweepy__tweepy.91a41c6e",
+  "owner": "tweepy",
+  "repo": "tweepy",
+  "commit": "91a41c6e1c955d278c370d51d5cf43b05f7cd979",
+  "python_version": "3.10",
+  "install_cmds": [
+   "pip install -e '.[dev,test,async]'"
+  ],
+  "x86_image": "swebench/swesmith.x86_64.tweepy_1776_tweepy.91a41c6e",
+  "mirror_url": "https://github.com/swesmith/tweepy__tweepy.91a41c6e",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "un33k__python-slugify.872b3750",
+  "owner": "un33k",
+  "repo": "python-slugify",
+  "commit": "872b37509399a7f02e53f46ad9881f63f66d334b",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.un33k_1776_python-slugify.872b3750",
+  "mirror_url": "https://github.com/swesmith/un33k__python-slugify.872b3750",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; python test.py --verbose"
+ },
+ {
+  "repo_name": "vi3k6i5__flashtext.b316c7e9",
+  "owner": "vi3k6i5",
+  "repo": "flashtext",
+  "commit": "b316c7e9e54b6b4d078462b302a83db85f884a94",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.vi3k6i5_1776_flashtext.b316c7e9",
+  "mirror_url": "https://github.com/swesmith/vi3k6i5__flashtext.b316c7e9",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ },
+ {
+  "repo_name": "weaveworks__grafanalib.5c3b17ed",
+  "owner": "weaveworks",
+  "repo": "grafanalib",
+  "commit": "5c3b17edaa437f0bc09b5f1b9275dc8fb91689fb",
+  "python_version": "3.10",
+  "install_cmds": [
+   "python -m pip install -e ."
+  ],
+  "x86_image": "swebench/swesmith.x86_64.weaveworks_1776_grafanalib.5c3b17ed",
+  "mirror_url": "https://github.com/swesmith/weaveworks__grafanalib.5c3b17ed",
+  "test_cmd": "source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose"
+ }
+]

@@ -1,0 +1,9 @@
+# One image per SWE-smith repo. Build context = a dir with spec/ and setup_env.sh
+# (build_docker.sh and the GitHub workflow assemble it).
+ARG BASE=ghcr.io/zcy510/swesmith.arm64.base:latest
+FROM ${BASE}
+COPY spec /spec
+COPY setup_env.sh /root/setup_env.sh
+RUN /bin/bash -c "source ~/.bashrc && bash /root/setup_env.sh /spec"
+WORKDIR /testbed/
+RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc

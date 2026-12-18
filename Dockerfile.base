@@ -1,0 +1,7 @@
+# Shared base for all arm64 SWE-smith images (Ubuntu 22.04 + Miniconda).
+FROM ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Etc/UTC
+COPY base_setup.sh /root/base_setup.sh
+RUN bash /root/base_setup.sh && rm /root/base_setup.sh
+ENV PATH=/opt/miniconda3/bin:$PATH

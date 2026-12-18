@@ -1,0 +1,205 @@
+# Rebuild SWE-smith's x86-only Python repo images for arm64 and push them to GHCR.
+# See README.md.
+#
+# Runs when build_list.txt changes on any branch (edit it on
+# GitHub and commit), or by hand from the Actions tab (Run workflow).
+name: swesmith-arm64
+
+on:
+  push:
+    paths:
+      - build_list.txt
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: "Space-separated repo names (see profiles.json), or ALL. Empty = build_list.txt"
+        required: false
+        default: ""
+      push_images:
+        description: "Push images to GHCR"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: swesmith-arm64-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TOOLS: .
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      repos: ${{ steps.plan.outputs.repos }}
+      registry: ${{ steps.plan.outputs.registry }}
+      base_tag: ${{ steps.plan.outputs.base_tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          INPUT_REPOS: ${{ github.event.inputs.repos }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          tools = os.environ["TOOLS"]
+          known = [p["repo_name"] for p in json.load(open(f"{tools}/profiles.json"))]
+          raw = os.environ.get("INPUT_REPOS", "").split()
+          if not raw:
+              raw = [l.split("#")[0].strip() for l in open(f"{tools}/build_list.txt")]
+              raw = [l for l in raw if l]
+          repos = known if raw == ["ALL"] else raw
+          bad = [r for r in repos if r not in known]
+          if bad:
+              raise SystemExit(f"unknown repos: {bad}")
+          print("repos=" + json.dumps(repos))
+          PY
+          echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          echo "base_tag=$(cat $TOOLS/base_setup.sh $TOOLS/Dockerfile.base | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  base:
+    needs: plan
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build base image (skipped if this exact base already exists)
+        env:
+          BASE: ${{ needs.plan.outputs.registry }}/swesmith.arm64.base:${{ needs.plan.outputs.base_tag }}
+        run: |
+          if docker manifest inspect "$BASE" >/dev/null 2>&1; then echo "exists: $BASE"; exit 0; fi
+          docker build --platform linux/arm64 -f $TOOLS/Dockerfile.base \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            -t "$BASE" $TOOLS
+          docker push "$BASE"
+
+  export:
+    needs: plan
+    runs-on: ubuntu-latest   # x86_64: runs the original SWE-smith images
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        repo: ${{ fromJSON(needs.plan.outputs.repos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Export environment spec from the x86 image
+        env:
+          REGISTRY: ${{ needs.plan.outputs.registry }}
+        run: $TOOLS/export_docker.sh specs ${{ matrix.repo }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spec-${{ matrix.repo }}
+          path: specs/${{ matrix.repo }}
+          if-no-files-found: ignore
+
+  build:
+    needs: [plan, base, export]
+    if: ${{ !cancelled() && needs.base.result == 'success' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        repo: ${{ fromJSON(needs.plan.outputs.repos) }}
+    env:
+      REPO: ${{ matrix.repo }}
+      REGISTRY: ${{ needs.plan.outputs.registry }}
+      BASE: ${{ needs.plan.outputs.registry }}/swesmith.arm64.base:${{ needs.plan.outputs.base_tag }}
+      PUSH: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.push_images == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: spec-${{ matrix.repo }}
+          path: spec
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, smoke-test and push
+        run: |
+          mkdir -p out
+          export_ok=false; build_ok=false; pushed=false; arm=""; x86=""
+          if [ -f spec/requirements.txt ]; then
+            export_ok=true
+            x86=$(tail -1 spec/x86_collect.txt 2>/dev/null || true)
+            IMG=$(python3 $TOOLS/prepare_spec.py "$REPO" spec --registry "$REGISTRY")
+            mkdir ctx && cp -r spec ctx/spec && cp $TOOLS/setup_env.sh ctx/
+            if docker build --progress=plain --platform linux/arm64 --build-arg "BASE=$BASE" \
+                 --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+                 -f $TOOLS/Dockerfile.repo -t "$IMG:latest" ctx > out/build.log 2>&1; then
+              build_ok=true
+              docker run --rm "$IMG:latest" cat /spec/arm64_notes.txt > out/arm64_notes.txt || true
+              arm=$(docker run --rm -v "$PWD/$TOOLS:/tools:ro" "$IMG:latest" bash /tools/smoke_inside.sh | tail -1)
+              if [ "$PUSH" = true ] && docker push "$IMG:latest"; then pushed=true; fi
+            else
+              tail -n 60 out/build.log
+            fi
+          else
+            echo "no exported spec (x86 image missing or export failed)"
+          fi
+          touch out/arm64_notes.txt
+          python3 - "$export_ok" "$build_ok" "$pushed" "$x86" "$arm" <<'PY'
+          import json, os, sys
+          notes = open("out/arm64_notes.txt").read().splitlines()
+          r = dict(repo=os.environ["REPO"], export_ok=sys.argv[1] == "true",
+                   build_ok=sys.argv[2] == "true", pushed=sys.argv[3] == "true",
+                   x86_collect=sys.argv[4], arm64_collect=sys.argv[5],
+                   n_pin_changes=sum(l.startswith(("PIN_FAILED", "CONDA_UNPINNED", "PYTHON ")) for l in notes),
+                   n_skipped=sum(l.startswith(("PIP_SKIPPED", "CONDA_SKIPPED")) for l in notes))
+          json.dump(r, open("out/result.json", "w"), indent=1)
+          print(json.dumps(r, indent=1))
+          PY
+          [ "$build_ok" = true ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.repo }}
+          path: out
+
+  report:
+    needs: build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spec-*
+          path: specs-raw
+      - name: Write report
+        run: |
+          python3 $TOOLS/report.py results | tee report.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p specs && for d in specs-raw/spec-*; do [ -d "$d" ] && cp -r "$d" "specs/${d#specs-raw/spec-}"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report.md
+            results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: specs-all
+          path: specs
+          if-no-files-found: ignore
