@@ -19,6 +19,10 @@ on:
         description: "Push images to GHCR"
         type: boolean
         default: true
+      rebuild_existing:
+        description: "Also rebuild repos whose image is already in GHCR"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,15 +40,23 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       repos: ${{ steps.plan.outputs.repos }}
+      any: ${{ steps.plan.outputs.any }}
       registry: ${{ steps.plan.outputs.registry }}
       base_tag: ${{ steps.plan.outputs.base_tag }}
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - id: plan
         env:
           INPUT_REPOS: ${{ github.event.inputs.repos }}
+          REBUILD: ${{ github.event.inputs.rebuild_existing == 'true' }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          REGISTRY="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          python3 - > requested.txt <<'PY'
           import json, os
           tools = os.environ["TOOLS"]
           known = [p["repo_name"] for p in json.load(open(f"{tools}/profiles.json"))]
@@ -56,14 +68,29 @@ jobs:
           bad = [r for r in repos if r not in known]
           if bad:
               raise SystemExit(f"unknown repos: {bad}")
-          print("repos=" + json.dumps(repos))
+          print("\n".join(repos))
           PY
-          echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          # Skip repos whose image is already in GHCR, so re-running ALL only
+          # builds what is missing or failed.
+          : > todo.txt
+          while read -r r; do
+            img=$(python3 $TOOLS/prepare_spec.py "$r" "/tmp/spec_$r" --registry "$REGISTRY")
+            if [ "$REBUILD" != true ] && docker manifest inspect "$img:latest" >/dev/null 2>&1; then
+              echo "already in GHCR, skipping: $r"
+            else
+              echo "$r" >> todo.txt
+            fi
+          done < requested.txt
+          echo "requested $(wc -l < requested.txt), to build $(wc -l < todo.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "repos=$(python3 -c 'import json;print(json.dumps(open("todo.txt").read().split()))')" >> "$GITHUB_OUTPUT"
+          echo "any=$([ -s todo.txt ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "registry=$REGISTRY" >> "$GITHUB_OUTPUT"
           echo "base_tag=$(cat $TOOLS/base_setup.sh $TOOLS/Dockerfile.base | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   base:
     needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
@@ -84,6 +111,7 @@ jobs:
 
   export:
     needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest   # x86_64: runs the original SWE-smith images
     timeout-minutes: 60
     strategy:
@@ -108,7 +136,7 @@ jobs:
 
   build:
     needs: [plan, base, export]
-    if: ${{ !cancelled() && needs.base.result == 'success' }}
+    if: ${{ !cancelled() && needs.plan.outputs.any == 'true' && needs.base.result == 'success' }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     strategy:
@@ -148,7 +176,13 @@ jobs:
               build_ok=true
               docker run --rm "$IMG:latest" cat /spec/arm64_notes.txt > out/arm64_notes.txt || true
               arm=$(docker run --rm -v "$PWD/$TOOLS:/tools:ro" "$IMG:latest" bash /tools/smoke_inside.sh | tail -1)
-              if [ "$PUSH" = true ] && docker push "$IMG:latest"; then pushed=true; fi
+              if [ "$PUSH" = true ]; then
+                # GHCR sometimes drops pushes when many jobs push at once: retry.
+                for i in 1 2 3 4 5; do
+                  if docker push "$IMG:latest"; then pushed=true; break; fi
+                  echo "push attempt $i failed, retrying in $((i * 30))s"; sleep $((i * 30))
+                done
+              fi
             else
               tail -n 60 out/build.log
             fi
@@ -167,7 +201,7 @@ jobs:
           json.dump(r, open("out/result.json", "w"), indent=1)
           print(json.dumps(r, indent=1))
           PY
-          [ "$build_ok" = true ]
+          [ "$build_ok" = true ] && { [ "$PUSH" != true ] || [ "$pushed" = true ]; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -175,8 +209,8 @@ jobs:
           path: out
 
   report:
-    needs: build
-    if: ${{ always() }}
+    needs: [plan, build]
+    if: ${{ always() && needs.plan.outputs.any == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
