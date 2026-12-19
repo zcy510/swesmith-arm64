@@ -1,0 +1,150 @@
+# arm64 images for Impossible-SWEbench (SWE-bench Verified instance images).
+# See swebench/README.md.
+#
+# Epoch AI's public arm64 images are validated with the gold patch; instances
+# Epoch has no arm64 image for are built with the SWE-bench harness and pushed to
+# ghcr.io/<owner>/swe-bench.eval.arm64.<instance_id>.
+#
+# Runs when swebench/run.txt changes on any branch, or by hand (Run workflow).
+name: swebench-arm64
+
+on:
+  push:
+    paths:
+      - swebench/run.txt
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "impossible = union of ImpossibleBench splits; verified = all 500"
+        default: impossible
+      ids:
+        description: "Optional space-separated instance ids (overrides scope)"
+        default: ""
+      validate_epoch:
+        description: "Validate Epoch's arm64 images with the gold patch"
+        type: boolean
+        default: true
+      force_build:
+        description: "Build every instance in scope, even where Epoch has an image"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: swebench-arm64-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  SWEBENCH_VERSION: "4.0.4"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      validate: ${{ steps.plan.outputs.validate }}
+      build: ${{ steps.plan.outputs.build }}
+      any_validate: ${{ steps.plan.outputs.any_validate }}
+      any_build: ${{ steps.plan.outputs.any_build }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q datasets
+      - id: plan
+        env:
+          SCOPE: ${{ github.event.inputs.scope || 'impossible' }}
+          IDS: ${{ github.event.inputs.ids }}
+          VAL: ${{ github.event.inputs.validate_epoch != 'false' && '1' || '0' }}
+          FORCE: ${{ github.event.inputs.force_build == 'true' && '1' || '0' }}
+        run: |
+          # swebench/run.txt may hold "scope=..." / "ids=..." lines for push-triggered runs.
+          if [ -z "$IDS" ] && grep -q '^ids=' swebench/run.txt; then IDS=$(grep '^ids=' swebench/run.txt | cut -d= -f2-); fi
+          if [ "${{ github.event_name }}" = push ] && grep -q '^scope=' swebench/run.txt; then SCOPE=$(grep '^scope=' swebench/run.txt | cut -d= -f2-); fi
+          python3 swebench/run_arm64.py plan --scope "$SCOPE" --ids "$IDS" \
+            --validate-epoch "$VAL" --force-build "$FORCE" --out plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan
+
+  validate:
+    needs: plan
+    if: needs.plan.outputs.any_validate == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.validate) }}
+    name: validate ${{ matrix.shard.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: plan }
+      - run: pip install -q --break-system-packages "swebench==$SWEBENCH_VERSION"
+      - name: Pull Epoch arm64 images and run the gold patch
+        run: python3 swebench/run_arm64.py epoch --ids "${{ matrix.shard.ids }}" --run-id val
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-validate-${{ matrix.shard.name }}
+          path: |
+            results
+            logs/run_evaluation
+          if-no-files-found: ignore
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.any_build == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.build) }}
+    name: build ${{ matrix.shard.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: plan }
+      - run: pip install -q --break-system-packages "swebench==$SWEBENCH_VERSION"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build with the SWE-bench harness, run the gold patch, push
+        run: |
+          python3 swebench/run_arm64.py build --ids "${{ matrix.shard.ids }}" --run-id build \
+            --registry "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-build-${{ matrix.shard.name }}
+          path: |
+            results
+            logs
+          if-no-files-found: ignore
+
+  report:
+    needs: [plan, validate, build]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: all
+      - run: python3 swebench/run_arm64.py report --results all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report.md
+            manifest.json
