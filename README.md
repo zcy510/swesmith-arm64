@@ -121,7 +121,7 @@ Other ways to build:
 
 ## Licenses and credit
 
-The tasks, repo list, mirrors and install recipes are SWE-smith's (MIT License,
+The scripts and workflows in this repo are MIT-licensed ([LICENSE](LICENSE)). The tasks, repo list, mirrors and install recipes are SWE-smith's (MIT License,
 © 2025 John Yang). Each image contains an open-source repository under its own
 license (see `/testbed` in the image) plus its Python dependencies under theirs.
 
