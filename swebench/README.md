@@ -28,6 +28,18 @@ Edit `swebench/run.txt` and push (any branch) to start it.
    FAIL_TO_PASS / PASS_TO_PASS tests fail there. An instance where only some
    PASS_TO_PASS tests fail is still usable if those tests are dropped.
 
+## Result (2026-12-19)
+
+Of the 349 instances, **332 resolve with the gold patch on arm64** (all 294 Epoch
+images, plus 38 rebuilt), 10 more resolve if a few PASS_TO_PASS tests are dropped
+(6 matplotlib, 4 xarray), and 7 matplotlib instances are unusable (a FAIL_TO_PASS
+image-comparison or numeric test fails on arm64; building without FMA contraction
+did not change this). `manifest.json` has the image, status and failing tests per
+instance; `report.md` has the table. Fixes the rebuild needed: Python 3.5 envs on
+3.6, astropy's conda setuptools 38 pin replaced by 40.8.0, scikit-learn's numpy /
+scipy pins taken from conda-forge, cdms2 dropped and Python pinned in xarray's
+environment.yml.
+
 ## Pulling on Arrhenius
 
 Epoch's images are public:
