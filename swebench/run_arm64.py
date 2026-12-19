@@ -124,6 +124,34 @@ def patch_harness():
         for spec in specs.values():
             if spec.get("python") == "3.5":
                 spec["python"] = "3.6"
+            # Old astropy pins setuptools 38.2.4 through conda; no aarch64 conda
+            # build exists, so install that pin with pip instead.
+            if spec.get("packages") == "setuptools==38.2.4":
+                spec["packages"] = ""
+                spec["pip_packages"] = ["setuptools==38.2.4"] + list(spec.get("pip_packages") or [])
+            # Old scikit-learn pip-pins numpy 1.19.2 / scipy 1.5.2, which have no
+            # aarch64 wheels (scipy then needs Fortran). conda-forge has aarch64
+            # builds of exactly these versions, so pin them in conda instead.
+            pins = [p for p in (spec.get("pip_packages") or [])
+                    if p.startswith(("numpy==", "scipy=="))]
+            if pins and isinstance(spec.get("packages"), str) and "numpy" in spec["packages"]:
+                spec["pip_packages"] = [p for p in spec["pip_packages"] if p not in pins]
+                pkgs = spec["packages"].split()
+                for pin in pins:
+                    name = pin.split("==")[0]
+                    pkgs = [pin.replace("==", "=") if p == name else p for p in pkgs]
+                spec["packages"] = " ".join(pkgs)
+
+    # xarray's environment.yml lists cdms2, which has no aarch64 build anywhere
+    # (every other dependency does, in linux-aarch64 or noarch). Drop it.
+    import swebench.harness.test_spec.python as tp
+    orig_yml = tp.get_environment_yml
+
+    def yml_without_cdms2(instance, env_name):
+        text = orig_yml(instance, env_name)
+        return "\n".join(l for l in text.splitlines()
+                         if l.strip().split("#")[0].strip() not in ("- cdms2",))
+    tp.get_environment_yml = yml_without_cdms2
 
 
 def harness(dataset, ids, namespace, run_id, workers):
