@@ -5,13 +5,10 @@
 # Epoch has no arm64 image for are built with the SWE-bench harness and pushed to
 # ghcr.io/<owner>/swe-bench.eval.arm64.<instance_id>.
 #
-# Runs when swebench/run.txt changes on any branch, or by hand (Run workflow).
+# Runs only by hand (Actions -> swebench-arm64 -> Run workflow).
 name: swebench-arm64
 
 on:
-  push:
-    paths:
-      - swebench/run.txt
   workflow_dispatch:
     inputs:
       scope:

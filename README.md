@@ -94,7 +94,8 @@ Everything here is reproducible. The workflow
 `.github/workflows/swesmith-arm64.yml` exports specs on an x86 runner, builds on
 an arm64 runner, compares test counts, and pushes to the repo owner's GHCR. Start
 it with *Run workflow* (repo names or `ALL`; images already in GHCR are skipped
-unless you tick *rebuild existing*), or by editing `build_list.txt`. The run's
+unless you tick *rebuild existing*; an empty box means `build_list.txt`). It
+never runs on its own. The run's
 Summary page shows a per-repo report. The build pushes one package per repo
 (`ghcr.io/<owner>/swesmith.arm64.<suffix>:latest`); the `publish` workflow then
 copies them all into the single `swesmith-arm64` package as tags. In a fork, images

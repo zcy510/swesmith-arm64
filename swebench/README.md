@@ -13,7 +13,8 @@ SWE-bench's `USE_X86` list (old scikit-learn, matplotlib, xarray, astropy, djang
 
 ## The workflow (`.github/workflows/swebench-arm64.yml`)
 
-Edit `swebench/run.txt` and push (any branch) to start it.
+Start it from Actions, then swebench-arm64, then *Run workflow* (it never runs on its own).
+With the ids box empty it uses any `ids=` line in `swebench/run.txt`.
 
 1. **plan** loads the ImpossibleBench splits and SWE-bench Verified, picks the
    instances, and splits them into Epoch-available (validate) and missing (build).

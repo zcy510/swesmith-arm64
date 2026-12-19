@@ -1,14 +1,11 @@
 # Rebuild SWE-smith's x86-only Python repo images for arm64 and push them to GHCR.
 # See README.md.
 #
-# Runs when build_list.txt changes on any branch (edit it on
-# GitHub and commit), or by hand from the Actions tab (Run workflow).
+# Runs only by hand (Actions -> swesmith-arm64 -> Run workflow). With the repos box
+# empty it builds what build_list.txt lists.
 name: swesmith-arm64
 
 on:
-  push:
-    paths:
-      - build_list.txt
   workflow_dispatch:
     inputs:
       repos:
