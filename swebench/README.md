@@ -40,22 +40,22 @@ instance; `report.md` has the table. Fixes the rebuild needed: Python 3.5 envs o
 scipy pins taken from conda-forge, cdms2 dropped and Python pinned in xarray's
 environment.yml.
 
-## Pulling on Arrhenius
+## Pulling
 
-Epoch's images are public:
+Epoch's images and the rebuilt ones are public:
 
 ```bash
-apptainer pull $SNIC_TMP/django__django-11099.sif \
+apptainer pull django__django-11099.sif \
   docker://ghcr.io/epoch-research/swe-bench.eval.arm64.django__django-11099:latest
 ```
 
-Rebuilt ones are private at first, so use the same token as for the SWE-smith images:
+For the 38 rebuilt instances (`manifest.json` lists them under their build name
+`ghcr.io/zcy510/swe-bench.eval.arm64.<id>`; the public copy is a tag of one package):
 
 ```bash
-export APPTAINER_DOCKER_USERNAME=zcy510 APPTAINER_DOCKER_PASSWORD=<read:packages token>
-apptainer pull $SNIC_TMP/x.sif docker://ghcr.io/zcy510/swe-bench.eval.arm64.<instance_id>:latest
+apptainer pull x.sif docker://ghcr.io/zcy510/swe-bench-arm64:<instance_id>
 ```
 
 The layout is SWE-bench's: repo at `/testbed`, conda env `testbed` in `/opt/miniconda3`.
-Pull to node-local scratch when needed and delete afterwards: 349 SIFs do not fit
-on project storage.
+349 SIFs take several hundred GB, so pull to node-local scratch when needed and
+delete afterwards.
