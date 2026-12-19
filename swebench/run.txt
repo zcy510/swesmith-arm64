@@ -2,4 +2,4 @@
 # scope=impossible  -> every instance in ImpossibleBench's splits; scope=verified -> all 500.
 # ids=...           -> only these instances (overrides scope). Delete the line for a full run.
 scope=impossible
-ids=django__django-10097 astropy__astropy-7166 scikit-learn__scikit-learn-10297
+ids=django__django-10097 astropy__astropy-7166 scikit-learn__scikit-learn-10297 

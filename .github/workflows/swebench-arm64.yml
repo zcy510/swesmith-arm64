@@ -34,7 +34,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: swebench-arm64-${{ github.ref }}
+  group: swebench-arm64-${{ github.run_id }}
   cancel-in-progress: false
 
 env:
