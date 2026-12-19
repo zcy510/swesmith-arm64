@@ -1,0 +1,53 @@
+# Copy every per-repo image into two packages with one tag per image, so making the
+# images public takes two visibility changes instead of ~170:
+#   ghcr.io/<owner>/swesmith-arm64:<owner>_1776_<repo>.<sha8>   (SWE-smith, 131 tags)
+#   ghcr.io/<owner>/swe-bench-arm64:<instance_id>               (rebuilt SWE-bench, 38 tags)
+# crane copies within GHCR by mounting blobs, so this takes minutes, not hours.
+name: publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install crane
+        run: |
+          curl -sL https://github.com/google/go-containerregistry/releases/latest/download/go-containerregistry_Linux_x86_64.tar.gz \
+            | tar -xz -C /usr/local/bin crane
+          crane version
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | crane auth login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Copy images
+        run: |
+          REG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          python3 - "$REG" > pairs.txt <<'PY'
+          import json, sys
+          reg = sys.argv[1]
+          dropped = {"Project-MONAI__MONAI.a09c1f08", "stanfordnlp__dspy.651a4c71"}
+          for p in json.load(open("profiles.json")):
+              if p["repo_name"] in dropped:
+                  continue
+              suffix = p["x86_image"].split("swesmith.x86_64.", 1)[1].lower()
+              print(f"{reg}/swesmith.arm64.{suffix}:latest {reg}/swesmith-arm64:{suffix}")
+          for iid, e in sorted(json.load(open("swebench/manifest.json")).items()):
+              if e["image"].startswith(reg + "/"):
+                  print(f"{e['image']} {reg}/swe-bench-arm64:{iid}")
+          PY
+          ok=0; bad=0
+          while read -r src dst; do
+            if crane copy "$src" "$dst" >/dev/null 2>copy.err || { sleep 10; crane copy "$src" "$dst" >/dev/null 2>copy.err; }; then
+              ok=$((ok+1))
+            else
+              bad=$((bad+1)); echo "FAILED $src -> $dst: $(tail -1 copy.err)" | tee -a failed.txt
+            fi
+          done < pairs.txt
+          echo "copied $ok, failed $bad" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -f failed.txt ] && cat failed.txt >> "$GITHUB_STEP_SUMMARY"
+          [ "$bad" -eq 0 ]

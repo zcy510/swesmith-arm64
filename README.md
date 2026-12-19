@@ -5,8 +5,8 @@ as x86_64 Docker images only (`swebench/swesmith.x86_64.*`). This repo rebuilds
 them for **arm64 / aarch64**, for example for NVIDIA Grace (GH200) clusters or
 Apple Silicon, where x86 images can't run or run only under slow emulation.
 
-- **131 SWE-smith Python repo images**, one per repo, at
-  `ghcr.io/zcy510/swesmith.arm64.<owner>_1776_<repo>.<sha8>:latest`. One image
+- **131 SWE-smith Python repo images**, one per repo, as tags of
+  `ghcr.io/zcy510/swesmith-arm64:<owner>_1776_<repo>.<sha8>`. One image
   covers all of that repo's task instances (every task branch is in the image), so
   these serve SWE-smith's Python task instances. Full list: [IMAGES.md](IMAGES.md).
 - **Impossible-SWEbench / SWE-bench Verified:** 38 rebuilt instance images that
@@ -24,32 +24,31 @@ goes to them; please cite SWE-smith if you use these images (see below).
 ## Using the images
 
 Image name: take SWE-smith's `image_name` and replace `swebench/swesmith.x86_64.`
-with `ghcr.io/zcy510/swesmith.arm64.`:
+with `ghcr.io/zcy510/swesmith-arm64:` (the rest becomes the tag):
 
 ```text
 swebench/swesmith.x86_64.pallets_1776_click.fde47b4b
-ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
+ghcr.io/zcy510/swesmith-arm64:pallets_1776_click.fde47b4b
 ```
 
 Docker:
 
 ```bash
-docker pull ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
-docker run --rm -it ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest \
+docker pull ghcr.io/zcy510/swesmith-arm64:pallets_1776_click.fde47b4b
+docker run --rm -it ghcr.io/zcy510/swesmith-arm64:pallets_1776_click.fde47b4b \
   bash -lc 'git checkout <instance_id> && pytest -q'
 ```
 
 Apptainer / Singularity (HPC):
 
 ```bash
-apptainer pull click.sif docker://ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
+apptainer pull click.sif docker://ghcr.io/zcy510/swesmith-arm64:pallets_1776_click.fde47b4b
 apptainer exec --writable-tmpfs --pwd /testbed click.sif bash -lc \
   'git checkout <instance_id> && source /opt/miniconda3/bin/activate testbed && pytest -q'
 ```
 
 SIFs are read-only, so run with `--writable-tmpfs` (64 MB by default) or
-`--overlay`. Each SIF is a single 1–3 GB file. `pull_apptainer.sh <dir> <repo>...|ALL`
-pulls many at once and cleans the cache after each one.
+`--overlay`. Each SIF is a single 1–3 GB file.
 
 ## How they were built
 
@@ -96,8 +95,10 @@ Everything here is reproducible. The workflow
 an arm64 runner, compares test counts, and pushes to the repo owner's GHCR. Start
 it with *Run workflow* (repo names or `ALL`; images already in GHCR are skipped
 unless you tick *rebuild existing*), or by editing `build_list.txt`. The run's
-Summary page shows a per-repo report. In a fork, images go to your own
-`ghcr.io/<you>/...`.
+Summary page shows a per-repo report. The build pushes one package per repo
+(`ghcr.io/<owner>/swesmith.arm64.<suffix>:latest`); the `publish` workflow then
+copies them all into the single `swesmith-arm64` package as tags. In a fork, images
+go to your own `ghcr.io/<you>/...`.
 
 Other ways to build:
 
@@ -113,7 +114,8 @@ Other ways to build:
 | `export_inside.sh`, `export_docker.sh`, `export_apptainer.sh` | record the env spec from an x86 image |
 | `prepare_spec.py` | adds mirror URL, install commands and image names to a spec |
 | `base_setup.sh`, `Dockerfile.base`, `setup_env.sh`, `Dockerfile.repo` | the arm64 build |
-| `build_docker.sh`, `build_apptainer.sh`, `test_fakeroot.sh`, `pull_apptainer.sh` | local build / pull helpers |
+| `build_docker.sh`, `build_apptainer.sh`, `test_fakeroot.sh`, `pull_apptainer.sh` | local build / pull helpers (`pull_apptainer.sh` pulls the per-repo packages) |
+| `.github/workflows/publish.yml` | copies the per-repo images into the public `swesmith-arm64` / `swe-bench-arm64` packages |
 | `smoke_inside.sh`, `report.py` | test-count check and report |
 | `swebench/` | the Impossible-SWEbench / SWE-bench Verified images |
 

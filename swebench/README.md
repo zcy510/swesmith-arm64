@@ -45,14 +45,15 @@ environment.yml.
 Epoch's images and the rebuilt ones are public:
 
 ```bash
-apptainer pull $SNIC_TMP/django__django-11099.sif \
+apptainer pull django__django-11099.sif \
   docker://ghcr.io/epoch-research/swe-bench.eval.arm64.django__django-11099:latest
 ```
 
-For the 38 rebuilt instances (`manifest.json` says which image to use):
+For the 38 rebuilt instances (`manifest.json` lists them under their build name
+`ghcr.io/zcy510/swe-bench.eval.arm64.<id>`; the public copy is a tag of one package):
 
 ```bash
-apptainer pull $SNIC_TMP/x.sif docker://ghcr.io/zcy510/swe-bench.eval.arm64.<instance_id>:latest
+apptainer pull x.sif docker://ghcr.io/zcy510/swe-bench-arm64:<instance_id>
 ```
 
 The layout is SWE-bench's: repo at `/testbed`, conda env `testbed` in `/opt/miniconda3`.
