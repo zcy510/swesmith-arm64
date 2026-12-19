@@ -144,6 +144,14 @@ def patch_harness():
                     pkgs = [pin.replace("==", "=") if p == name else p for p in pkgs]
                 spec["packages"] = " ".join(pkgs)
 
+    # matplotlib's image-comparison tests fail on arm64 because GCC fuses
+    # multiply-adds there (-ffp-contract=fast), which shifts Agg rendering by a
+    # few pixels. Build matplotlib's C/C++ extensions without FMA contraction.
+    for spec in MAP_REPO_VERSION_TO_SPECS["matplotlib/matplotlib"].values():
+        flags = 'export CFLAGS="-ffp-contract=off" CXXFLAGS="-ffp-contract=off"'
+        if flags not in spec.get("pre_install", []):
+            spec["pre_install"] = [flags] + list(spec.get("pre_install") or [])
+
     # xarray's environment.yml lists cdms2, which has no aarch64 build anywhere
     # (every other dependency does, in linux-aarch64 or noarch). Drop it.
     import swebench.harness.test_spec.python as tp
