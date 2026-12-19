@@ -1,143 +1,136 @@
-# arm64 SWE-smith images for Arrhenius
+# arm64 images for SWE-smith (and Impossible-SWEbench)
 
-SWE-smith only publishes x86_64 images (`swebench/swesmith.x86_64.*`), and the
-Arrhenius GPU nodes are arm64 (aarch64) with no x86 emulation. These scripts rebuild
-SWE-smith's **133 Python repo images** for arm64 with the same layout as the
-originals: the repo at `/testbed`, with every task branch, and the conda env `testbed`
-at `/opt/miniconda3`. One image per repo covers all of that repo's task instances, so
-the ~50k SWE-smith Python tasks need only these 133 images.
+[SWE-smith](https://github.com/SWE-bench/SWE-smith) publishes its task environments
+as x86_64 Docker images only (`swebench/swesmith.x86_64.*`). This repo rebuilds
+them for **arm64 / aarch64**, for example for NVIDIA Grace (GH200) clusters or
+Apple Silicon, where x86 images can't run or run only under slow emulation.
 
-## How it works
+- **131 SWE-smith Python repo images**, one per repo, at
+  `ghcr.io/zcy510/swesmith.arm64.<owner>_1776_<repo>.<sha8>:latest`. One image
+  covers all of that repo's task instances (every task branch is in the image), so
+  these serve SWE-smith's Python task instances. Full list: [IMAGES.md](IMAGES.md).
+- **Impossible-SWEbench / SWE-bench Verified:** 38 rebuilt instance images that
+  Epoch AI's public arm64 set (`ghcr.io/epoch-research/swe-bench.eval.arm64.*`) doesn't cover.
+  See [swebench/README.md](swebench/README.md).
 
-1. **Export (x86).** Each original x86 image is started once, and we record its
-   exact Python version, every pip package pin (`requirements.txt`), any non-Python
-   conda packages (`conda_extras.txt`) and how many tests `pytest --collect-only`
-   finds (`x86_collect.txt`). This is the "spec" for the repo.
-2. **Rebuild (arm64).** Starting from Ubuntu 22.04 + Miniconda (aarch64), we clone
-   the repo's SWE-smith mirror into `/testbed`, create the env with the same Python,
-   install the same pins and then run the repo's own install commands from SWE-smith.
-   If an exact pin has no arm64 build, it falls back to the newest version and writes
-   that to `/spec/arm64_notes.txt` inside the image.
-3. **Check.** `pytest --collect-only` in the new image should find the same number of
-   tests as on x86. The report marks each repo ✅ (same), ⚠️ (differs) or ❌ (failed).
-4. **Use.** Pull each image on a GPU node as a single `.sif` file.
+The images have the same layout as the x86 originals: the repo at `/testbed` and the
+conda env `testbed` in `/opt/miniconda3`. Harnesses written for the x86 images
+should work after you swap the image name.
 
-**Tested so far** (arm64 under emulation, 2026-12-18): `pallets__click` (634/634
-tests collected, same as x86) and `scrapy__scrapy` (3258/3258, needs apt packages),
-both with every pin installed exactly. The x86 export also worked for pandas, hydra
-and pipdeptree. The pilot run on real arm64 machines gives the actual success rate.
+This is an independent rebuild. It is not affiliated with or endorsed by the
+SWE-smith authors. All credit for the tasks, repo selection and environment specs
+goes to them; please cite SWE-smith if you use these images (see below).
 
-## Which route to take
+## Using the images
 
-| Route | Where it builds | Good for |
-|---|---|---|
-| **A. Apptainer fakeroot** | the GPU node itself | everything, if step 0 says it works; nothing to upload |
-| **B. GitHub Actions** (recommended) | GitHub's free arm64 machines, pushes to GHCR | the full 133 repos, in parallel |
-| **C. Docker on your Mac** | Apple-Silicon Mac | debugging one repo that failed |
+Image name: take SWE-smith's `image_name` and replace `swebench/swesmith.x86_64.`
+with `ghcr.io/zcy510/swesmith.arm64.`:
 
-### Step 0: test fakeroot on a GPU node (5 minutes)
-
-Clone this repo on Arrhenius first: `git clone https://github.com/zcy510/swesmith-arm64 ~/swesmith-arm64`.
-
-```bash
-srun -A ehpc-aif-2026pg01-1268-gpu -p gpu --gpus 1 -t 00:30:00 --pty bash
-cd ~/swesmith-arm64
-./test_fakeroot.sh
+```text
+swebench/swesmith.x86_64.pallets_1776_click.fde47b4b
+ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
 ```
 
-If it prints `FAKEROOT OK`, route A works. Either way, route B works too.
-
-## Route B: GitHub Actions (start here)
-
-You only need a browser for this.
-
-1. **Check Actions is on.** Open https://github.com/zcy510/swesmith-arm64/actions.
-   On a new repo it's on by default.
-2. **Start a build.** Either click `swesmith-arm64`, then *Run workflow* (leave the
-   repo list empty to use `build_list.txt`), or edit `build_list.txt` on GitHub and
-   commit: any change to that file starts a build. It starts as the 10-repo pilot.
-3. **Watch it.** Actions tab, then the `swesmith-arm64` run. Per repo, an x86 job
-   exports the spec and an arm64 job builds, tests and pushes the image. When it
-   finishes, the run's **Summary** page shows the report table. The `report` artifact
-   has the per-repo notes and build logs, and `specs-all` has every exported spec.
-4. **Full build.** Replace the repo list in `build_list.txt` with the single word `ALL`
-   and commit. That's 133 × 2 jobs, 20 at a time. Expect a few hours.
-
-Images land at `ghcr.io/zcy510/swesmith.arm64.<owner>_1776_<repo>.<sha8>:latest`
-(see your GitHub profile, Packages tab). They are private at first.
-GitHub's container registry is currently free for this, private or public.
-
-### Pulling them on Arrhenius
-
-Private packages need a token. Create a classic token with only `read:packages` at
-https://github.com/settings/tokens, then on a GPU node:
+Docker:
 
 ```bash
-export APPTAINER_DOCKER_USERNAME=zcy510 APPTAINER_DOCKER_PASSWORD=<the token>
-cd ~/swesmith-arm64
-./pull_apptainer.sh /path/on/project/storage/swesmith_sifs pallets__click.fde47b4b   # one repo
-./pull_apptainer.sh /path/on/project/storage/swesmith_sifs ALL                       # all
+docker pull ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
+docker run --rm -it ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest \
+  bash -lc 'git checkout <instance_id> && pytest -q'
 ```
 
-Each SIF is one 1–3 GB file, so it barely touches your file-count quota. Put the
-directory on project storage rather than `/home`. The pull script cleans its cache
-after each image.
-
-## Route A: build on the GPU node (only if step 0 said FAKEROOT OK)
-
-The GPU node can't run the x86 images, so the specs come from elsewhere: either the
-`specs-all` artifact of a workflow run (unzip it into `specs/`), or the login node,
-which is x86:
+Apptainer / Singularity (HPC):
 
 ```bash
-# login node (x86): export specs, one image at a time, temp files on scratch
-TMP=/path/to/scratch ./export_apptainer.sh specs $(grep -v '^#' pilot_repos.txt)
-# GPU node (arm64): build SIFs from those specs
-./build_apptainer.sh specs /path/on/project/storage/swesmith_sifs $(grep -v '^#' pilot_repos.txt)
+apptainer pull click.sif docker://ghcr.io/zcy510/swesmith.arm64.pallets_1776_click.fde47b4b:latest
+apptainer exec --writable-tmpfs --pwd /testbed click.sif bash -lc \
+  'git checkout <instance_id> && source /opt/miniconda3/bin/activate testbed && pytest -q'
 ```
 
-Each build prints the arm64 and x86 test counts side by side. Logs and notes go to
-`specs/<repo>/build.log` and `specs/<repo>/arm64_notes.txt`.
+SIFs are read-only, so run with `--writable-tmpfs` (64 MB by default) or
+`--overlay`. Each SIF is a single 1–3 GB file. `pull_apptainer.sh <dir> <repo>...|ALL`
+pulls many at once and cleans the cache after each one.
 
-## Route C: Docker on an Apple-Silicon Mac
+## How they were built
 
-Docker Desktop builds arm64 natively. You need a spec first (from `specs-all`, or
-`./export_docker.sh specs <repo>`; Docker Desktop can run the x86 image under
-emulation for that).
+For each repo, the original x86 image was started once to record its exact Python
+version, every pip package version and any non-Python conda packages. The arm64 image
+is then built on Ubuntu 22.04 with aarch64 Miniconda (same base as SWE-bench's
+images). It clones the repo's SWE-smith mirror into `/testbed`, creates the env with
+the same Python, installs the same pinned packages, and runs the repo's install
+commands from SWE-smith's profile. Builds ran natively on GitHub's arm64 runners.
 
-```bash
-./build_docker.sh specs pallets__click.fde47b4b                      # build + test only
-echo <token with write:packages> | docker login ghcr.io -u zcy510 --password-stdin
-PUSH=1 ./build_docker.sh specs pallets__click.fde47b4b               # build + push
-```
+Changes from the x86 builds:
 
-## Using an image
+- **Build tools pinned to their older versions.** Packages built from source get a
+  fresh build environment, and current build tools break some of these older
+  repos. Builds pin `setuptools` and `wheel` to the versions in the x86 env (newer
+  setuptools has no `pkg_resources`, which hydra needs) and `flit_core<4` (4.x
+  rejects cloudpickle's old `[tool.flit.metadata]` table).
+- **Pins without an arm64 build.** If an exact pin can't be installed on arm64, the
+  newest version is used instead, and the change is written to
+  `/spec/arm64_notes.txt` inside the image. A handful of repos needed this for one
+  to four packages.
 
-SIFs are read-only. Run tasks with a writable layer, for example:
+## Validation
 
-```bash
-apptainer exec --writable-tmpfs --pwd /testbed img.sif bash -lc \
-  'git checkout <instance_id> && source /opt/miniconda3/bin/activate testbed && pytest ...'
-```
+- **Test collection (all 133 repos).** In 123 repos, `pytest --collect-only` finds
+  exactly as many tests as in the x86 image. arrow (1857 vs 1855) and sunpy
+  (2780 vs 2791) differ slightly, with no package changes, so the difference comes
+  from tests that depend on the platform. For mido, python-slugify, gpxpy and
+  pydantic, a bare pytest run gives no count on either architecture, because their
+  tests use a custom command or a separate env.
+- **Gold patches (30 repos × 5 tasks).** On an arm64 GPU cluster, applying the
+  gold patch made the task's tests pass in **123 of 150 tasks**. Failing in every
+  sampled task: astroid and environs (and dspy, see below). Flaky or mixed: parse, trio, gpxpy (3/5).
+  These were run with our own RL harness, not SWE-smith's, and were not compared
+  with x86, so some failures may come from the harness or exist upstream too.
 
-`--writable-tmpfs` is small (64 MB by default). For heavier writes use
-`--overlay overlay.img` or build a sandbox with `apptainer build --sandbox`.
+**Not published:** MONAI and dspy. Their x86 environments have no pytest either, so
+their tasks can't be evaluated as packaged upstream.
 
-## Files
+## Rebuilding
+
+Everything here is reproducible. The workflow
+`.github/workflows/swesmith-arm64.yml` exports specs on an x86 runner, builds on
+an arm64 runner, compares test counts, and pushes to the repo owner's GHCR. Start
+it with *Run workflow* (repo names or `ALL`; images already in GHCR are skipped
+unless you tick *rebuild existing*), or by editing `build_list.txt`. The run's
+Summary page shows a per-repo report. In a fork, images go to your own
+`ghcr.io/<you>/...`.
+
+Other ways to build:
+
+- **Apptainer `--fakeroot` on an arm64 node:** `./test_fakeroot.sh` checks it works,
+  `./build_apptainer.sh <specs_dir> <sif_dir> <repo>...` builds. Specs come from the
+  workflow's `specs-all` artifact, or `./export_apptainer.sh` on any x86 host.
+- **Docker on Apple Silicon:** `./build_docker.sh <specs_dir> <repo>...`
+  (`PUSH=1` to push).
 
 | File | What it does |
 |---|---|
 | `profiles.json` | the 133 SWE-smith Python repos: commit, install commands, image names (`gen_profiles.py` regenerates it) |
-| `pilot_repos.txt`, `build_list.txt` | the pilot list; what the workflow builds |
-| `export_inside.sh` | runs inside an x86 image and writes the spec |
-| `export_docker.sh`, `export_apptainer.sh` | run that export with Docker (Actions, Mac) or Apptainer (login node) |
-| `prepare_spec.py` | adds the repo's mirror URL, install commands and image names to a spec |
-| `base_setup.sh`, `Dockerfile.base` | Ubuntu 22.04 + Miniconda base |
-| `setup_env.sh`, `Dockerfile.repo` | per-repo build from a spec |
-| `build_docker.sh`, `build_apptainer.sh` | build with Docker or Apptainer fakeroot |
-| `smoke_inside.sh`, `report.py` | test count inside an image; report table |
-| `test_fakeroot.sh`, `pull_apptainer.sh` | GPU-node fakeroot test; pull from GHCR to SIF |
-| `.github/workflows/swesmith-arm64.yml` | the GitHub Actions workflow |
+| `export_inside.sh`, `export_docker.sh`, `export_apptainer.sh` | record the env spec from an x86 image |
+| `prepare_spec.py` | adds mirror URL, install commands and image names to a spec |
+| `base_setup.sh`, `Dockerfile.base`, `setup_env.sh`, `Dockerfile.repo` | the arm64 build |
+| `build_docker.sh`, `build_apptainer.sh`, `test_fakeroot.sh`, `pull_apptainer.sh` | local build / pull helpers |
+| `smoke_inside.sh`, `report.py` | test-count check and report |
+| `swebench/` | the Impossible-SWEbench / SWE-bench Verified images |
 
-Only SWE-smith's Python repos are covered. Its other languages, R2E-Gym and SWE-Gym
-use different image layouts (or one image per task) and are out of scope here.
+## Licenses and credit
+
+The tasks, repo list, mirrors and install recipes are SWE-smith's (MIT License,
+© 2025 John Yang). Each image contains an open-source repository under its own
+license (see `/testbed` in the image) plus its Python dependencies under theirs.
+
+```bibtex
+@inproceedings{yang2025swesmith,
+  title={SWE-smith: Scaling Data for Software Engineering Agents},
+  author={John Yang and Kilian Lieret and Carlos E. Jimenez and Alexander Wettig and Kabir Khandpur and Yanzhe Zhang and Binyuan Hui and Ofir Press and Ludwig Schmidt and Diyi Yang},
+  booktitle={Proceedings of the 39th Annual Conference on Neural Information Processing Systems (NeurIPS 2025 D\&B Spotlight)},
+  year={2025},
+  eprint={2504.21798},
+  archivePrefix={arXiv},
+  primaryClass={cs.SE},
+}
+```
