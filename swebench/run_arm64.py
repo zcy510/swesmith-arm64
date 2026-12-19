@@ -116,7 +116,14 @@ def plan(args):
 def patch_harness():
     """Let the harness build/run arm64 for instances on its USE_X86 list."""
     import swebench.harness.test_spec.test_spec as ts
+    from swebench.harness.constants import MAP_REPO_VERSION_TO_SPECS
     ts.USE_X86 = set()
+    # No conda channel has Python 3.5 for aarch64 (conda-forge has 3.6+,
+    # defaults 3.7+): run those envs (old django) on 3.6.
+    for specs in MAP_REPO_VERSION_TO_SPECS.values():
+        for spec in specs.values():
+            if spec.get("python") == "3.5":
+                spec["python"] = "3.6"
 
 
 def harness(dataset, ids, namespace, run_id, workers):
@@ -181,6 +188,13 @@ def build(args):
         harness(args.dataset, ids, None, args.run_id, args.workers)
     except Exception:
         traceback.print_exc()
+    # Failed builds: put the end of each build log in the job log (artifacts are
+    # not always reachable).
+    for log in sorted(Path("logs/build_images").rglob("build_image.log")):
+        text = log.read_text(errors="replace")
+        if "Error" in text[-4000:] or "error" in text[-4000:]:
+            print(f"\n===== {log} (last 80 lines) =====")
+            print("\n".join(text.splitlines()[-80:]), flush=True)
     for iid in ids:
         local = f"sweb.eval.arm64.{iid.lower()}:latest"
         target = f"{args.registry}/swe-bench.eval.arm64.{iid}:latest"
