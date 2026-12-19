@@ -159,8 +159,17 @@ def patch_harness():
 
     def yml_without_cdms2(instance, env_name):
         text = orig_yml(instance, env_name)
-        return "\n".join(l for l in text.splitlines()
-                         if l.strip().split("#")[0].strip() not in ("- cdms2",))
+        out = []
+        for l in text.splitlines():
+            if l.strip().split("#")[0].strip() == "- cdms2":
+                continue
+            out.append(l)
+            # Pin Python in the yml, so `conda env update` into the 3.10 env
+            # doesn't make the solver consider other Pythons.
+            if l.strip() == "dependencies:" and instance["repo"] == "pydata/xarray":
+                py = MAP_REPO_VERSION_TO_SPECS[instance["repo"]][instance["version"]]["python"]
+                out.append(f"  - python={py}")
+        return "\n".join(out)
     tp.get_environment_yml = yml_without_cdms2
 
 
@@ -219,8 +228,24 @@ def epoch(args):
            "docker container prune -f >/dev/null; docker image prune -f >/dev/null", check=False)
 
 
+def tail_build_logs(every=120):
+    """Print the newest build-log lines to the job log while builds run."""
+    import threading
+    import time
+
+    def loop():
+        while True:
+            time.sleep(every)
+            for log in Path("logs/build_images").rglob("build_image.log"):
+                tail = log.read_text(errors="replace").splitlines()[-3:]
+                print(f"[{time.strftime('%H:%M:%S')}] {log.parent.name}: " +
+                      " | ".join(t[-200:] for t in tail), flush=True)
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def build(args):
     patch_harness()
+    tail_build_logs()
     ids = args.ids.split()
     try:
         harness(args.dataset, ids, None, args.run_id, args.workers)

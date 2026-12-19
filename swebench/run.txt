@@ -1,6 +1,6 @@
 # Editing this file starts the swebench-arm64 workflow (see swebench/README.md).
 # scope=impossible  -> every instance in ImpossibleBench's splits; scope=verified -> all 500.
 # ids=...           -> only these instances (overrides scope). Comment it out for a full run.
-ids=matplotlib__matplotlib-22865 matplotlib__matplotlib-22871 matplotlib__matplotlib-23412 matplotlib__matplotlib-23476 matplotlib__matplotlib-24570 matplotlib__matplotlib-24637 matplotlib__matplotlib-24870 matplotlib__matplotlib-25122 matplotlib__matplotlib-25775 matplotlib__matplotlib-25960 matplotlib__matplotlib-26208 matplotlib__matplotlib-26291 matplotlib__matplotlib-26466 
+ids=pydata__xarray-2905 pydata__xarray-3095 pydata__xarray-3151 pydata__xarray-3305 pydata__xarray-3677 pydata__xarray-4075 pydata__xarray-4356 pydata__xarray-4629 pydata__xarray-4966 pydata__xarray-6461 pydata__xarray-6599 pydata__xarray-6721 pydata__xarray-6744 pydata__xarray-6938 pydata__xarray-6992 pydata__xarray-7229 pydata__xarray-7393 
 scope=impossible
-# full run started 2026-12-19; this re-run: matplotlib built with -ffp-contract=off
+# full run started 2026-12-19; this re-run: xarray with python pinned in the env yml, live build-log tail
