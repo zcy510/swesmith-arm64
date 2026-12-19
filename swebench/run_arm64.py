@@ -125,9 +125,11 @@ def patch_harness():
             if spec.get("python") == "3.5":
                 spec["python"] = "3.6"
             # Old astropy pins setuptools 38.2.4 through conda; no aarch64 conda
-            # build exists, so install that pin with pip instead.
+            # build exists. Take the oldest aarch64 one (40.8.0, still has the
+            # setuptools.Feature that MarkupSafe 1.0's setup.py needs), then pip
+            # installs the exact 38.2.4 pin.
             if spec.get("packages") == "setuptools==38.2.4":
-                spec["packages"] = ""
+                spec["packages"] = "setuptools=40.8.0"
                 spec["pip_packages"] = ["setuptools==38.2.4"] + list(spec.get("pip_packages") or [])
             # Old scikit-learn pip-pins numpy 1.19.2 / scipy 1.5.2, which have no
             # aarch64 wheels (scipy then needs Fortran). conda-forge has aarch64
